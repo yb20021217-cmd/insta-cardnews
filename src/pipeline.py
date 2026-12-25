@@ -15,8 +15,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import (DATA, DRAFTS, category_by_key, history, load_config, next_category,  # noqa: E402
-                    now_kst, read_json, write_json)
+from common import (DATA, DRAFTS, category_after, category_by_key, history, load_config, next_category,  # noqa: E402
+                    now_kst, read_json, recent_venues, write_json)
 
 APPROVE_HELP = """### 어떻게 답하면 되나요?
 이 메일에 **답장**하거나 아래에 댓글을 달면 됩니다. 첫 줄만 봅니다.
@@ -48,22 +48,51 @@ def render(draft_dir: Path, cfg: dict):
     return len(r.images)
 
 
-def cmd_draft(a, cfg):
+NEED_PHOTOS = 4  # 앞 장마다 다른 사진 + 마지막 장(표지의 흑백) = 최소 5장
+
+
+def _pick_with_photos(cfg, cat, topic, switch):
+    """사진이 충분한 주제를 고릅니다. 모자라면 한 번만 다른 주제로 다시 찾고, 그래도 없으면 글을 쓰지 않고 멈춥니다."""
     import photos
     import venues
     from gather import gather
+
+    skip, tried = [], []
+    for _ in range(1 if topic else 2):
+        draft_id = now_kst().strftime("%Y%m%d-%H%M") + f"-{cat['key']}"
+        d = DRAFTS / draft_id
+        places = [] if topic else venues.known(cat["key"], recent_venues())
+        gathered = gather(cfg, cat, topic, places, skip)
+        pick = gathered.get("pick") or {}
+        if pick.get("name"):
+            pick["venue"] = venues.complete(pick.get("venue"))
+            extra, notes = venues.find(pick["venue"])  # 장소 사진 후보
+            found = photos.collect((gathered.pop("images", None) or []) + extra, d,  # 조건과 내용을 확인한 사진만 저장
+                                   lambda items: venues.look(items, cfg, pick["name"], pick.get("place", "")))
+            found["notes"] = notes
+            if len(found["used"]) >= (1 if topic else NEED_PHOTOS):
+                return cat, draft_id, d, gathered, found
+            for p in found["used"]:  # 방금 저장한 사진만 지웁니다
+                (d / p["file"]).unlink()
+            if d.exists() and not any(d.iterdir()):
+                d.rmdir()
+            skip.append(pick["name"])
+            tried.append(f"{pick['name']} (쓸 수 있는 사진 {len(found['used'])}장{', ' + ', '.join(notes) if notes else ''})")
+        else:
+            tried.append(f"{cat['label']} (맞는 소식 없음)")
+        print("사진이 모자라 다른 주제를 찾습니다:", tried[-1])
+        if switch:
+            cat = category_after(cfg, cat["key"])
+    raise SystemExit("사진이 충분한 주제를 찾지 못해 초안을 만들지 않았습니다: " + " / ".join(tried))
+
+
+def cmd_draft(a, cfg):
+    import photos
     from write import write_cards
 
     cat = category_by_key(cfg, a.category) if a.category else next_category(cfg)
-    draft_id = now_kst().strftime("%Y%m%d-%H%M") + f"-{cat['key']}"
-    d = DRAFTS / draft_id
-    gathered = gather(cfg, cat, a.topic)
+    cat, draft_id, d, gathered, found = _pick_with_photos(cfg, cat, a.topic, switch=not a.category)
     write_json(d / "gather.json", gathered)
-    pick = gathered.get("pick") or {}
-    extra, notes = venues.find(pick.get("venue"))  # 장소 사진 후보
-    found = photos.collect((gathered.pop("images", None) or []) + extra, d,  # 조건과 내용을 확인한 사진만 저장
-                           lambda items: venues.look(items, cfg, pick.get("name", ""), pick.get("place", "")))
-    found["notes"] = notes
     write_json(d / "photos.json", found)
     cards = write_cards(cfg, cat, gathered, photos=len(found["used"]))
     cards["category_key"] = cat["key"]

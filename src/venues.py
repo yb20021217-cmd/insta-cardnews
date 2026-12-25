@@ -18,7 +18,7 @@ from urllib.parse import quote, unquote, urlencode, urljoin, urlparse
 from PIL import Image
 from pydantic import BaseModel
 
-from common import load_config
+from common import DATA, load_config, read_json
 
 WIKIDATA, COMMONS = "https://www.wikidata.org/w/api.php", "https://commons.wikimedia.org/w/api.php"
 OPENVERSE = "https://api.openverse.org/v1/images/"
@@ -31,6 +31,21 @@ def _norm(s: str) -> str:
 
 def _plain(s: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s or "")).split())
+
+
+def known(category: str, skip: list[str] = ()) -> list[dict]:
+    """무료 사진이 넉넉하다고 확인해 둔 장소 (data/venues.json). 최근에 다룬 장소는 뺍니다."""
+    places = [v for v in read_json(DATA / "venues.json", []) if category in v["for"]]
+    return [v for v in places if not set(v["ko"]) & set(skip)] or places
+
+
+def complete(venue: dict | None) -> dict | None:
+    """목록에 있는 장소면 사진 자료실에서 쓰는 다른 이름까지 채웁니다."""
+    names = {_norm(n) for part in names_of(venue) for n in part}
+    for v in read_json(DATA / "venues.json", []):
+        if names & {_norm(n) for n in v["ko"] + v["en"]}:
+            return v
+    return venue
 
 
 def names_of(venue: dict | None) -> tuple[list[str], list[str]]:
@@ -118,22 +133,20 @@ def _seoul(names: list[str]) -> list[dict]:
 
     표기 방법: https://data.si.re.kr/node/65064
     """
-    squeeze = lambda s: re.sub(r"\s+", "", s or "")
-    wanted = {squeeze(n) for n in names} | {squeeze(n) + "관" for n in names}
+    wanted = list(dict.fromkeys(x for n in names for x in (n, n + "관")))
     first = lambda src, k: str((src.get(k) or [""])[0])
     out = []
-    for n in list(dict.fromkeys(x for n in names for x in (n, n + "관"))):
-        query = {"size": 40, "query": {"match": {"title": {"query": n, "operator": "and"}}}, "sort": [{"field_shooting_year.keyword": {"order": "desc"}}]}
-        data = fetch_json(f"{SEOUL}/search_api.php", json={"uri": "/elasticsearch_index_datasi_photo/_search", "json_data": query})
-        for hit in data.get("hits", {}).get("hits", []):
-            src = hit["_source"]
-            turn, uri, node = first(src, "field_turn"), first(src, "uri"), re.search(r"node/\d+", hit["_id"])
-            if squeeze(first(src, "title")) not in wanted or turn not in SEOUL_TURNS or not node or not uri.startswith("public://"):
-                continue
-            out.append({"shows": f"{first(src, 'title')} ({first(src, 'field_shooting_year')}년 촬영)", "subject": "building",
-                        "license": "KOGL-1", "page_url": f"{SEOUL}/{node.group()}",
-                        "image_url": f"{SEOUL}/sites/default/files/" + quote(uri.removeprefix("public://"), safe="/"),
-                        "size": (1600, 1067), "credit": f"서울경관기록화 사업 {SEOUL_TURNS[turn]}, 서울특별시"})
+    query = {"size": 60, "query": {"terms": {"title.keyword": wanted}}, "sort": [{"field_shooting_year.keyword": {"order": "desc"}}]}
+    data = fetch_json(f"{SEOUL}/search_api.php", json={"uri": "/elasticsearch_index_datasi_photo/_search", "json_data": query})
+    for hit in data.get("hits", {}).get("hits", []):
+        src = hit["_source"]
+        turn, uri, node = first(src, "field_turn"), first(src, "uri"), re.search(r"node/\d+", hit["_id"])
+        if turn not in SEOUL_TURNS or not node or not uri.startswith("public://"):
+            continue
+        out.append({"shows": f"{first(src, 'title')} ({first(src, 'field_shooting_year')}년 촬영)", "subject": "building",
+                    "license": "KOGL-1", "page_url": f"{SEOUL}/{node.group()}",
+                    "image_url": f"{SEOUL}/sites/default/files/" + quote(uri.removeprefix("public://"), safe="/"),
+                    "size": (1600, 1067), "credit": f"서울경관기록화 사업 {SEOUL_TURNS[turn]}, 서울특별시"})
     return out
 
 

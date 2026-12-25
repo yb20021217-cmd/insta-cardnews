@@ -17,7 +17,7 @@ GATHER_PROMPT = """당신은 예술과 공간 전문 리서처입니다. 오늘�
 
 조건: {brief}
 지역: {region}
-{topic_line}
+{topic_line}{places}
 이미 다룬 항목(다시 고르지 마세요): {done}
 
 규칙
@@ -62,14 +62,24 @@ GATHER_PROMPT = """당신은 예술과 공간 전문 리서처입니다. 오늘�
 }}"""
 
 
-def _prompt(cfg: dict, category: dict, topic: str | None) -> str:
-    done = covered_names() or ["없음"]
+PLACES = """
+사진이 확보된 장소 (반드시 이 가운데 한 곳과 관련된 것을 고르세요):
+{names}
+- 전시·공연은 그곳에서 열리는 것, 예술 공간·머무는 공간은 그 장소 자체, 신진 작가는 그곳에서 전시 중이거나 최근 3개월 안에 전시한 작가,
+  공모전은 그 장소를 운영하는 기관이 여는 것으로 고르세요.
+- 고른 장소의 이름은 venue.ko 에 목록에 적힌 그대로 넣으세요.
+- 맞는 것이 정말 없으면 지어내지 말고 pick.name 을 빈 문자열로 두세요."""
+
+
+def _prompt(cfg: dict, category: dict, topic: str | None, places: list[dict] = (), skip: list[str] = ()) -> str:
+    done = (covered_names() + list(skip)) or ["없음"]
     return GATHER_PROMPT.format(
         today=now_kst().strftime("%Y년 %m월 %d일"),
         label=category["label"],
         brief=category["brief"].strip(),
         region=cfg.get("region", "대한민국"),
         topic_line=f"사용자가 지정한 주제: {topic}" if topic else "",
+        places=PLACES.format(names=", ".join(f"{v['ko'][0]} ({v['en'][0]})" for v in places)) if places else "",
         done=", ".join(done),
     )
 
@@ -122,8 +132,8 @@ def gather_claude(cfg: dict, prompt: str) -> dict:
     return data
 
 
-def gather(cfg: dict, category: dict, topic: str | None = None) -> dict:
-    prompt = _prompt(cfg, category, topic)
+def gather(cfg: dict, category: dict, topic: str | None = None, places: list[dict] = (), skip: list[str] = ()) -> dict:
+    prompt = _prompt(cfg, category, topic, places, skip)
     errors = []
     if os.environ.get("GEMINI_API_KEY"):
         try:

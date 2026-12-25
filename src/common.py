@@ -66,6 +66,20 @@ def next_category(cfg: dict) -> dict:
     return cats[i]
 
 
+def category_after(cfg: dict, key: str) -> dict:
+    keys = [c["key"] for c in cfg["categories"]]
+    return cfg["categories"][(keys.index(key) + 1) % len(keys)]
+
+
+def recent_venues(limit: int = 6) -> list[str]:
+    """최근 초안에서 소개한 장소 이름. 같은 곳이 연달아 나오지 않게 합니다."""
+    out = []
+    for d in drafted()[-limit:]:
+        venue = ((read_json(d / "gather.json", {}) or {}).get("pick") or {}).get("venue") or {}
+        out += venue.get("ko") or [] if isinstance(venue, dict) else []
+    return out
+
+
 def category_by_key(cfg: dict, key: str) -> dict:
     for c in cfg["categories"]:
         if c["key"] == key or c["label"] == key:
