@@ -5,67 +5,69 @@
     {
       "type": "cover",
       "tag": "새 전시",
-      "kicker": "이번 겨울, 조용히 오래 볼 전시",
-      "title": "빛은 한 방에\n얼마나 오래 머무를까요?",
+      "tag_en": "Exhibition in Seoul",
+      "title": "빛은 한 방에\n얼마나 머무를까요?",
+      "title_en": "How long does light stay in a room?",
       "image": "sample-window.jpg"
     },
     {
       "type": "text",
       "title": "하루의 빛을 기록한 전시",
-      "points": [
-        "《가상의 정원》은 창가에 머문 빛을 따라갑니다.",
-        "종이와 유리로 만든 작업 30여 점을",
-        "시간 순서대로 걸으며 보게 됩니다."
-      ]
+      "title_en": "A day of light, recorded",
+      "body": "《가상의 정원》은 창가에 머문 빛을 따라갑니다.\n종이와 유리 작업 30여 점을 시간 순서로 봅니다.",
+      "body_en": "Around 30 works in paper and glass,\nshown in the order the day unfolds.",
+      "image": "sample-cover.jpg"
     },
     {
       "type": "text",
       "title": "눈여겨볼 작품",
-      "image_caption": "〈오후 네 시의 방〉, 2026",
-      "points": [
-        "같은 자리에서 서른 번 찍은 사진을",
-        "한 장에 겹친 작업입니다.",
-        "가까이 갈수록 시간의 결이 드러납니다."
-      ],
-      "image": "sample-window.jpg"
+      "title_en": "The work to look for",
+      "body": "같은 자리에서 서른 번 찍은 사진을\n한 장에 겹쳤습니다.",
+      "body_en": "Thirty photographs taken from one spot,\nlayered into a single image.",
+      "image_caption": "〈오후 네 시의 방〉 Room at Four, 2026"
     },
     {
       "type": "info",
       "title": "전시 정보",
+      "title_en": "Plan your visit",
       "items": [
         {
           "label": "기간",
-          "value": "2027년 1월 8일 ~ 2월 28일"
+          "label_en": "Dates",
+          "value": "2027년 1월 8일 ~ 2월 28일",
+          "value_en": "8 Jan – 28 Feb 2027"
         },
         {
           "label": "장소",
-          "value": "예시 갤러리 2층 (서울 종로구)"
+          "label_en": "Venue",
+          "value": "예시 갤러리 2층, 서울 종로구",
+          "value_en": "Sample Gallery 2F, Jongno-gu, Seoul"
         },
         {
-          "label": "관람료",
-          "value": "무료 · 월요일 휴관"
-        },
-        {
-          "label": "참여 작가",
-          "value": "가상의 작가 1인"
+          "label": "관람",
+          "label_en": "Entry",
+          "value": "무료 · 월요일 휴관",
+          "value_en": "Free · Closed Mondays"
         }
       ]
     },
     {
       "type": "closing",
-      "title": "주말에 들르기 좋은 전시",
-      "body": "운영 시간과 휴관일은\n갤러리 공식 안내에서 한 번 더 확인해 주세요.",
-      "action": "저장해 두고 2월 28일 전에 들러 보세요",
+      "title": "저장해 두고\n2월 28일 전에 들러 보세요",
+      "title_en": "Save this and visit before 28 February",
+      "body": "운영 시간은 갤러리 공식 안내에서\n한 번 더 확인해 주세요.",
+      "body_en": "Please check opening hours with the gallery.",
       "sources": [
         "예시 갤러리 공식 홈페이지"
       ]
     }
   ],
-  "caption": "(샘플) 빛은 한 방에 얼마나 오래 머무를까요?\n\n하루 동안 창가에 머문 빛의 흔적을 기록한 전시입니다.\n\n기간 2027.1.8 – 2.28\n장소 예시 갤러리 2층",
+  "caption": "(샘플) 빛은 한 방에 얼마나 머무를까요?\n\n하루 동안 창가에 머문 빛의 흔적을 기록한 전시입니다.\n기간 2027.1.8 – 2.28 / 장소 예시 갤러리 2층\n\n(Sample) A show that records a day of light by the window.\n8 Jan – 28 Feb 2027 / Sample Gallery 2F, Seoul",
   "hashtags": [
     "#전시추천",
-    "#신진작가",
-    "#현대미술"
+    "#서울전시",
+    "#seoulart",
+    "#koreanart"
   ],
   "sources": [
     {

@@ -9,7 +9,7 @@ on:
       category:
         description: "분류 (비우면 차례대로)"
         type: choice
-        options: ["", "artist", "exhibition", "contest"]
+        options: ["", "exhibition", "space", "artist", "performance", "stay", "contest"]
         default: ""
       topic:
         description: "다룰 주제를 직접 정할 때만 (예: 국립현대미술관 올해의 작가상)"

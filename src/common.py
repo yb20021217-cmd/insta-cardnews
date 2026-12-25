@@ -44,11 +44,23 @@ def history() -> list[dict]:
     return read_json(DATA / "history.json", []) or []
 
 
+def drafted() -> list[Path]:
+    """만든 순서대로 정렬한 초안 폴더 (게시 전·반려 포함)."""
+    return sorted(p.parent for p in DRAFTS.glob("*/cards.json"))
+
+
+def covered_names(limit: int = 80) -> list[str]:
+    """이미 게시했거나 초안으로 만든 대상 이름. 승인을 기다리는 사이 같은 소재를 또 고르지 않게 합니다."""
+    names = [h.get("name") for h in history()] + [read_json(d / "cards.json", {}).get("name") for d in drafted()]
+    return list(dict.fromkeys(n for n in names if n))[-limit:]
+
+
 def next_category(cfg: dict) -> dict:
-    """게시 기록을 보고 다음 차례 분류를 고릅니다 (돌아가며)."""
+    """마지막으로 만든 초안의 다음 차례 분류를 고릅니다 (돌아가며)."""
     cats = cfg["categories"]
-    state = read_json(DATA / "state.json", {}) or {}
-    last = state.get("last_category")
+    done = drafted()
+    last = read_json(done[-1] / "cards.json", {}).get("category_key") if done else None
+    last = last or (read_json(DATA / "state.json", {}) or {}).get("last_category")
     keys = [c["key"] for c in cats]
     i = (keys.index(last) + 1) % len(keys) if last in keys else 0
     return cats[i]

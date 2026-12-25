@@ -1,6 +1,6 @@
 """카드뉴스 렌더러 — cards.json → 단일 HTML → 헤드리스 크로미움으로 .slide 마다 1080×1350 JPEG 캡처.
 
-디자인 값은 theme.json, 배치는 templates/slides.css 에 있습니다 (디자인 스펙 v3).
+디자인 값은 theme.json, 배치는 templates/slides.css 에 있습니다 (매거진 디자인, 한영 병기).
 
 사용법:
     python src/render.py drafts/<id>/cards.json --preview  # 저해상도 미리보기 한 장만
@@ -24,7 +24,10 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 IMAGE_TOKEN = "{{IMAGE_URL}}"
 MAX_TITLE_LINES = 2
-MAX_BODY_LINES = 4
+MAX_BODY_LINES = 3
+MAX_EN_LINES = 3
+# 사진이 한 장뿐이어도 장마다 다르게 보이도록 잘라 쓰는 위치 (확대, 가로, 세로)
+CROPS = [(1.35, 0.35, 0.3), (1.6, 0.7, 0.35), (1.45, 0.5, 0.65), (1.7, 0.3, 0.55)]
 
 
 @dataclass
@@ -44,56 +47,64 @@ def text(s: str | None) -> str:
     return escape((s or "").strip()).replace("\n", "<br>")
 
 
-def embed(path: Path, size: tuple[int, int]) -> str:
+def embed(path: Path, size: tuple[int, int], crop: tuple[float, float, float] = (1, 0.5, 0.5)) -> str:
     """사진을 카드 크기로 맞춰 HTML 안에 넣습니다 (파일 하나만으로 열리도록)."""
     im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    zoom, cx, cy = crop
+    if zoom > 1:
+        w, h = im.width / zoom, im.height / zoom
+        x, y = (im.width - w) * cx, (im.height - h) * cy
+        im = im.crop((round(x), round(y), round(x + w), round(y + h)))
     im = ImageOps.fit(im, size, Image.LANCZOS)
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=94)
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-def image_src(name: str | None, asset_dir: Path | None, size, warnings: list[str], idx: int) -> str | None:
+def image_src(name: str | None, asset_dir: Path | None, size, warnings: list[str], idx: int,
+              crop: tuple[float, float, float] = (1, 0.5, 0.5)) -> str | None:
     if not name or name == IMAGE_TOKEN:
         return None
     if name.startswith(("https://", "http://")):
         return name
     path = (asset_dir / Path(name).name) if asset_dir else None
     if path and path.is_file():
-        return embed(path, size)
+        return embed(path, size, crop)
     warnings.append(f"{idx}번 장: 사진 파일 {name} 을 찾지 못해 사진 없이 만들었습니다.")
     return None
 
 
+def para(cls: str, s: str | None, tag: str = "p") -> str:
+    return f'<{tag} class="{cls}">{text(s)}</{tag}>' if s and s.strip() else ""
+
+
+def slide_html(sl: dict, src: str | None, dim: float, idx: int, total: int, handle: str, category: str) -> str:
+    kind = sl.get("type")
+    if kind == "cover":
+        en = f'<span>{text(sl["tag_en"])}</span>' if sl.get("tag_en") else ""
+        body = (f'<p class="tag">{text(sl.get("tag") or category)}{en}</p>'
+                f'<h1>{text(sl["title"])}</h1>{para("h1-en", sl.get("title_en"))}{para("credit", sl.get("photo_credit"))}')
+    else:
+        body = f'<h2>{text(sl.get("title"))}</h2>{para("h2-en", sl.get("title_en"))}'
+        if kind == "info":
+            rows = "".join(
+                f'<div><dt>{text(it["label"])} {text(it.get("label_en"))}</dt><dd>{text(it["value"])}'
+                + (f'<span>{text(it["value_en"])}</span>' if it.get("value_en") else "") + "</dd></div>"
+                for it in sl.get("items") or [])
+            body += f'<dl class="facts">{rows}</dl>'
+        else:
+            body += para("ko", sl.get("body")) + para("en", sl.get("body_en"))
+        body += para("credit", " · ".join(x for x in (sl.get("image_caption"), sl.get("photo_credit")) if x))
+        if sl.get("sources"):
+            body += para("credit", "출처 Source: " + " · ".join(sl["sources"]))
+    dimmer = f'<div class="dim" style="opacity:{dim}"></div>' if src and dim else ""
+    return (f'<section class="slide {escape(kind or "text")}">{bg(src or IMAGE_TOKEN)}{dimmer}<div class="scrim"></div>'
+            f'<div class="copy">{body}</div><footer class="foot"><span>{escape(handle)}</span>'
+            f'<span class="no">{idx} / {total}</span></footer></section>')
+
+
 def bg(src: str) -> str:
     return f'<img class="bg" src="{escape(src)}" alt="">'
-
-
-def cover_html(sl: dict, src: str | None, category: str) -> str:
-    parts = (sl.get("tag") or category, sl.get("kicker"))
-    kicker = " · ".join(x.strip() for x in parts if x and x.strip())
-    return (f'<section class="slide cover">{bg(src or IMAGE_TOKEN)}<div class="scrim"></div>'
-            f'<div class="copy"><p class="kicker">{escape(kicker)}</p>'
-            f'<h1>{text(sl["title"])}</h1></div></section>')
-
-
-def page_html(sl: dict, src: str | None, idx: int, total: int, handle: str) -> str:
-    if sl.get("type") == "info":
-        rows = "".join(f'<dt>{text(it["label"])}</dt><dd>{text(it["value"])}</dd>' for it in sl.get("items") or [])
-        content = f'<dl class="info">{rows}</dl>'
-    else:
-        paras = list(sl.get("points") or []) + ([sl["body"]] if sl.get("body") else [])
-        content = '<div class="lines">' + "".join(f"<p>{text(p)}</p>" for p in paras) + "</div>"
-        if sl.get("image_caption"):
-            content += f'<p class="credit">{text(sl["image_caption"])}</p>'
-        if sl.get("action"):
-            content += f'<p class="action">{text(sl["action"])}</p>'
-        if sl.get("sources"):
-            content += f'<p class="credit">출처 {text(" · ".join(sl["sources"]))}</p>'
-    back = bg(src) + '<div class="dim"></div>' if src else ""
-    return (f'<section class="slide page">{back}<div class="main"><h2>{text(sl.get("title"))}</h2>'
-            f'<div>{content}</div></div><footer class="foot"><span class="no">{idx:02d} / {total:02d}</span>'
-            f'<span>{escape(handle)}</span></footer></section>')
 
 
 def build_html(cards: dict, handle: str, theme: dict, asset_dir: Path | None,
@@ -101,25 +112,26 @@ def build_html(cards: dict, handle: str, theme: dict, asset_dir: Path | None,
     warnings: list[str] = []
     size, s, c, f = tuple(theme["size"]), theme["sizes"], theme["colors"], theme["fonts"]
     total = len(cards["slides"])
-    common_bg = theme.get("body_background_image")
+    dims = theme["image_dim"]
+    cover_image = next((sl.get("image") for sl in cards["slides"] if sl.get("type") == "cover"), None)
     slides = []
     for i, sl in enumerate(cards["slides"], start=1):
-        src = image_src(sl.get("image"), asset_dir, size, warnings, i)
+        src, dim = image_src(sl.get("image"), asset_dir, size, warnings, i), dims["own"]
         if sl.get("type") == "cover":
             if not src:
                 warnings.append("표지 사진이 없어 짙은 단색 배경으로 만들었습니다.")
-            slides.append(cover_html(sl, src, cards.get("category", "")))
-        else:
-            if not src and common_bg:
-                src = embed(ROOT / common_bg, size)
-            slides.append(page_html(sl, src, i, total, handle))
+        elif not src and cover_image:  # 사진이 없는 장은 표지 사진의 다른 부분을 씁니다
+            src, dim = image_src(cover_image, asset_dir, size, [], i, CROPS[i % len(CROPS)]), dims["reused"]
+        if sl.get("type") == "info":
+            dim = max(dim, dims["info"])
+        slides.append(slide_html(sl, src, dim, i, total, handle, cards.get("category", "")))
     root = {
         "f-title": f'"{f["title"]}"', "f-body": f'"{f["body"]}"', "f-latin": f'"{f["latin"]}"',
-        "cover-bg": c["cover_bg"], "body-bg": c["body_bg"], "text": c["text"],
-        "mx": f'{s["margin_x"]}px', "mb": f'{s["margin_bottom"]}px', "kicker": f'{s["cover_kicker"]}px',
-        "cover-title": f"{cover_px}px", "slide-title": f'{s["slide_title"]}px', "body": f"{body_px}px",
-        "info-label": f'{s["info_label"]}px', "caption": f'{s["caption"]}px', "footer": f'{s["footer"]}px',
-        "dim": theme["image_dim"], "grain": theme["grain_opacity"],
+        "bg": c["bg"], "text": c["text"], "mx": f'{s["margin_x"]}px', "tag": f'{s["cover_tag"]}px',
+        "cover-title": f"{cover_px}px", "cover-en": f'{s["cover_en"]}px',
+        "slide-title": f'{s["slide_title"]}px', "slide-title-en": f'{s["slide_title_en"]}px',
+        "body": f"{body_px}px", "body-en": f'{s["body_en"]}px', "info-label": f'{s["info_label"]}px',
+        "caption": f'{s["caption"]}px', "footer": f'{s["footer"]}px',
     }
     css = ":root { " + " ".join(f"--{k}: {v};" for k, v in root.items()) + " }\n"
     css += (ROOT / "templates" / "slides.css").read_text(encoding="utf-8")
@@ -149,9 +161,10 @@ WAIT_ASSETS = """async (families) => {
 MEASURE = """() => {
   const lines = el => el ? Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)) : 0;
   return [...document.querySelectorAll('.slide')].map(s => {
-    const m = s.querySelector('.main');
-    return { title: lines(s.querySelector('h1')), kicker: lines(s.querySelector('.kicker')),
-             body: lines(s.querySelector('.lines')), overflow: !!m && m.scrollHeight > m.clientHeight };
+    const top = s.getBoundingClientRect().top, copy = s.querySelector('.copy');
+    return { title: lines(s.querySelector('h1, h2')), titleEn: lines(s.querySelector('.h1-en, .h2-en')),
+             tag: lines(s.querySelector('.tag')), body: lines(s.querySelector('.ko')), en: lines(s.querySelector('.en')),
+             overflow: copy.getBoundingClientRect().top - top < 150 || copy.scrollWidth > copy.clientWidth };
   });
 }"""
 
@@ -197,12 +210,10 @@ def render_cards(cards: dict, handle: str, theme: dict | None = None, asset_dir:
             html, warnings = build_html(cards, handle, theme, asset_dir, cover_px, body_px)
             _load(page, html, theme)
             for i, m in enumerate(page.evaluate(MEASURE), start=1):
-                if m["title"] > MAX_TITLE_LINES:
-                    warnings.append(f"{i}번 장: 표지 제목이 {m['title']}줄입니다 (2줄 이내로 줄여 주세요).")
-                if m["kicker"] > 1:
-                    warnings.append(f"{i}번 장: 표지 부제가 {m['kicker']}줄입니다 (1줄로 줄여 주세요).")
-                if m["body"] > MAX_BODY_LINES:
-                    warnings.append(f"{i}번 장: 본문이 {m['body']}줄입니다 (4줄 이내로 줄여 주세요).")
+                for key, name, limit in (("title", "제목", MAX_TITLE_LINES), ("titleEn", "영어 제목", 2), ("tag", "분류 줄", 1),
+                                         ("body", "본문", MAX_BODY_LINES), ("en", "영어 본문", MAX_EN_LINES)):
+                    if m[key] > limit:
+                        warnings.append(f"{i}번 장: {name}이 {m[key]}줄입니다 ({limit}줄 이내로 줄여 주세요).".replace("분류 줄이", "분류 이름이"))
                 if m["overflow"]:
                     warnings.append(f"{i}번 장: 내용이 많아 글자가 겹치거나 잘릴 수 있습니다.")
             slides = page.locator(".slide")

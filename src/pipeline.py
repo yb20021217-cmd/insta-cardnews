@@ -1,6 +1,6 @@
 """카드뉴스 파이프라인 진입점 (GitHub Actions 와 내 컴퓨터에서 똑같이 씁니다).
 
-  python src/pipeline.py draft   [--category artist|exhibition|contest] [--topic "주제"]
+  python src/pipeline.py draft   [--category exhibition|space|artist|performance|stay|contest] [--topic "주제"]
   python src/pipeline.py revise  --id <draft-id> --feedback "고칠 내용"
   python src/pipeline.py issue-body --id <draft-id> --repo owner/name --sha <commit>
   python src/pipeline.py publish --id <draft-id> --repo owner/name --sha <commit>
@@ -49,6 +49,7 @@ def render(draft_dir: Path, cfg: dict):
 
 
 def cmd_draft(a, cfg):
+    import photos
     from gather import gather
     from write import write_cards
 
@@ -57,8 +58,11 @@ def cmd_draft(a, cfg):
     d = DRAFTS / draft_id
     gathered = gather(cfg, cat, a.topic)
     write_json(d / "gather.json", gathered)
+    found = photos.collect(gathered.pop("images", []), d)  # 조건을 확인한 사진만 저장
+    write_json(d / "photos.json", found)
     cards = write_cards(cfg, cat, gathered)
     cards["category_key"] = cat["key"]
+    photos.assign(cards, found)
     write_json(d / "cards.json", cards)
     n = render(d, cfg)
     write_json(d / "meta.json", {"id": draft_id, "status": "draft", "created": now_kst().isoformat(),
@@ -67,6 +71,7 @@ def cmd_draft(a, cfg):
 
 
 def cmd_revise(a, cfg):
+    import photos
     from write import write_cards
 
     d = DRAFTS / a.id
@@ -75,6 +80,7 @@ def cmd_revise(a, cfg):
     prev = read_json(d / "cards.json")
     cards = write_cards(cfg, cat, read_json(d / "gather.json"), feedback=a.feedback, previous=prev)
     cards["category_key"] = cat["key"]
+    photos.assign(cards, read_json(d / "photos.json", {}))
     write_json(d / "cards.json", cards)
     n = render(d, cfg)
     meta["revisions"] += 1
@@ -87,10 +93,30 @@ def raw_url(repo: str, sha: str, draft_id: str, name: str) -> str:
     return f"https://raw.githubusercontent.com/{repo}/{sha}/drafts/{draft_id}/{name}"
 
 
-def full_caption(cards: dict) -> str:
+def full_caption(cards: dict, found: dict | None = None) -> str:
+    from photos import caption_credits
+
     tags = " ".join(t if t.startswith("#") else f"#{t}" for t in cards.get("hashtags", [])[:30])
-    cap = cards["caption"].strip() + ("\n\n" + tags if tags else "")
-    return cap[:2200]
+    tail = "\n\n".join(x for x in (caption_credits(cards, found or {}), tags) if x)
+    body = cards["caption"].strip()[: 2200 - len(tail) - 2]  # 길면 본문을 줄이고 출처는 남김
+    return body + ("\n\n" + tail if tail else "")
+
+
+def photo_lines(cards: dict, found: dict) -> list[str]:
+    from photos import own_photos
+
+    lines = ["### 사진 사용 조건"]
+    for p in found.get("used", []):
+        lines.append(f"- [ ] `{p['file']}` {p['shows']}: **{p['license']}**, 출처 {p['credit'] or '표시 의무 없음'} "
+                     f"([조건 확인한 페이지]({p['page_url']}), {p['checked']})")
+    for name in own_photos(cards, found):
+        lines.append(f"- [ ] `{name}`: 직접 올린 사진입니다. **상업적 이용과 편집을 허락받았는지** 확인해 주세요.")
+    if len(lines) == 1:
+        lines.append("- 조건이 확인된 사진이 없어 사진 없이 만들었습니다.")
+    if found.get("needs_permission"):
+        lines += ["", "허락을 받아야 쓸 수 있는 후보 (카드에 넣지 않음)"]
+        lines += [f"- [{p['shows'] or '사진'}]({p['page_url']}): {p['why']}" for p in found["needs_permission"]]
+    return lines + [""]
 
 
 def cmd_issue_body(a, cfg):
@@ -98,13 +124,15 @@ def cmd_issue_body(a, cfg):
     cards = read_json(d / "cards.json")
     gathered = read_json(d / "gather.json", {})
     meta = read_json(d / "meta.json")
+    found = read_json(d / "photos.json", {})
     owner = a.repo.split("/")[0]
     lines = [f"@{owner} 새 카드뉴스가 준비됐어요. 확인 후 답장해 주세요.", ""]
     if meta.get("revisions"):
         lines += [f"> 수정 {meta['revisions']}회차: {meta['feedback'][-1]}", ""]
     lines += ["### 미리보기"]
     lines += [f'<img src="{raw_url(a.repo, a.sha, a.id, "preview.jpg")}" width="840" alt="카드 미리보기">', ""]
-    lines += ["### 캡션", "```", full_caption(cards), "```", ""]
+    lines += ["### 캡션", "```", full_caption(cards, found), "```", ""]
+    lines += photo_lines(cards, found)
     checks = (read_json(d / "render.json", {}) or {}).get("warnings", []) + list(cards.get("check_points", [])) + list(gathered.get("unverified", []))
     if checks:
         lines += ["### 게시 전에 확인해 주세요"] + [f"- [ ] {c}" for c in checks] + [""]
@@ -128,7 +156,7 @@ def cmd_publish(a, cfg):
     cards = read_json(d / "cards.json")
     imgs = sorted(p.name for p in d.glob("[0-9][0-9].jpg"))
     urls = [raw_url(a.repo, a.sha, a.id, n) for n in imgs]
-    result = IG(cfg).publish_carousel(urls, full_caption(cards))
+    result = IG(cfg).publish_carousel(urls, full_caption(cards, read_json(d / "photos.json", {})))
     meta.update(status="published", published=now_kst().isoformat(), **result)
     write_json(d / "meta.json", meta)
     h = history()

@@ -15,20 +15,22 @@ from common import now_kst
 
 class InfoItem(BaseModel):
     label: str
+    label_en: str
     value: str
+    value_en: str
 
 
 class Slide(BaseModel):
     type: Literal["cover", "text", "info", "closing"]
     title: str
+    title_en: str
     tag: Optional[str] = None           # cover: 분류 이름
-    kicker: Optional[str] = None        # cover: 제목 위 작은 한 줄
-    points: Optional[List[str]] = None  # text: 짧은 줄 목록
-    body: Optional[str] = None          # text/closing: 짧은 문단
+    tag_en: Optional[str] = None        # cover: 영어 분류와 도시
+    body: Optional[str] = None          # text/closing: 짧은 본문
+    body_en: Optional[str] = None
     image: Optional[str] = None         # 사용자가 올린 사진 파일 이름 (있을 때만)
-    image_caption: Optional[str] = None # 사진 아래 한 줄 (작품명, 연도)
-    items: Optional[List[InfoItem]] = None  # info: label/value
-    action: Optional[str] = None        # closing: 마지막 한 가지 행동
+    image_caption: Optional[str] = None # 사진 설명 한 줄 (작품명, 연도, 사진 출처)
+    items: Optional[List[InfoItem]] = None
     sources: Optional[List[str]] = None # closing: 출처 기관 이름
 
 
@@ -47,24 +49,34 @@ class CardNews(BaseModel):
     check_points: List[str]   # 승인 전에 사람이 확인하면 좋은 점
 
 
-SYSTEM = """당신은 예술 소식 인스타그램 계정의 에디터입니다.
+SYSTEM = """당신은 한국의 예술과 공간을 소개하는 인스타그램 매거진의 에디터입니다.
+독자는 한국인과 한국의 예술·여행에 관심 있는 해외 독자입니다. 모든 카드를 한국어와 영어로 함께 씁니다.
 톤: {tone}
 
 카드 구성 규칙
 - 총 {min_s}~{max_s}장. 첫 장은 type "cover", 마지막 장은 type "closing".
-- cover: tag 는 분류 이름("{label}"). kicker 는 제목 위 작은 한 줄(25자 이내)로, 누구에게 필요한 소식인지
-  또는 전시·작가·공모전 이름 (예: "졸업 전시를 앞둔 작가에게"). 핵심 숫자(마감일, 상금 등)는 여기에.
-  title 은 두 줄 이내의 질문형 문장 또는 인용구. 줄을 나눌 자리에 줄바꿈 하나.
-  인용구는 수집 자료에 그대로 있는 말만 쓰고, 없으면 질문형으로 (말을 지어내지 않기).
-- text: 장마다 한 가지 이야기. points 만 쓰고 모두 합쳐 3~4줄, 한 줄은 25자 안팎. 길게 쓰지 않기.
-- info: 기간·장소·관람료 또는 주최·자격·혜택·접수 기간을 label/value 로 3~5줄 정리. value 는 짧게.
-- closing: title 한 줄 정리, body 에 방문/지원 전 확인 안내(두 줄 이내), action 에 독자가 할 한 가지 행동을
-  날짜와 함께 (예: "저장해 두고 2월 28일 전에 들러 보세요", "1월 15일 마감 전 지원서를 준비하세요").
-  sources 에는 출처 기관/매체 이름만 (URL 아님).
-- 장 제목은 {t_max}자 이내, 본문은 {b_max}자 이내. 이모지·느낌표·과장 표현("역대급", "꼭 봐야 할") 쓰지 않기.
+- cover: tag 는 "{label}", tag_en 은 영어 분류와 도시 (예: "{label_en} in Seoul"). 도시가 없으면 "{label_en}".
+  title 은 두 줄, 한 줄 13자 이내. 무엇을 왜 볼 만한지 바로 알 수 있게 쓰고, 줄을 나눌 자리에 줄바꿈 하나.
+  인용구는 수집 자료에 그대로 있는 말만 (말을 지어내지 않기).
+- text: 장마다 한 가지 이야기. body 는 두세 줄, 한 줄 27자 안팎. body_en 은 두세 줄, 한 줄 50자 안팎.
+- info: 기간·장소·요금·예약 또는 주최·자격·혜택·접수 기간을 items 로 3~4줄. value 는 한 줄로 짧게.
+- closing: title 은 독자가 할 한 가지 행동을 두 줄 이내로 (예: "저장해 두고\n2월 28일 전에 들러 보세요").
+  body 는 방문/지원 전 확인 안내 두 줄 이내. sources 에는 출처 기관/매체 이름만 (URL 아님).
+- 장 제목은 한국어 {t_max}자 이내, body 는 {b_max}자 이내. 이모지·느낌표·과장 표현("역대급", "꼭 봐야 할") 쓰지 않기.
 - 댓글 키워드 유도, "A vs B" 식 낚시 문구 쓰지 않기.
 - image 는 비워 두기. 사용자의 수정 요청에 사진 파일 이름이 나올 때만 그 이름을 넣기.
-- 캡션: 첫 줄은 제목, 빈 줄 뒤 3~5문장, 그다음 핵심 정보 줄. 해시태그는 6~10개를 hashtags 에.
+- 캡션: 첫 줄은 한국어 제목, 빈 줄 뒤 한국어 3~4문장과 핵심 정보 줄, 빈 줄 뒤 영어로 2~3문장과 핵심 정보 줄.
+  해시태그는 한국어와 영어를 섞어 6~10개를 hashtags 에.
+
+영어 규칙
+- 직역하지 말고 해외 독자가 바로 이해하는 짧고 자연스러운 영어로. 한국어 카드에 없는 사실을 더하지 않기.
+- 사람·기관·작품·장소의 영어 이름은 자료에 있는 공식 표기를 쓰고, 없으면 로마자로 적은 뒤 check_points 에 "영어 표기 확인"으로 남기기.
+- 날짜는 "8 Jan – 28 Feb 2027" 형식, 금액은 원화 그대로 (예: "KRW 15,000").
+- 외국어 안내, 외국인 예약·지원 가능 여부는 자료로 확인된 경우에만 쓰기.
+
+소개 기준
+- 호텔·스테이 등 상업 공간도 건축, 디자인, 작품처럼 예술적으로 볼 점을 중심으로 소개하고, 광고처럼 권하지 않기.
+- 직접 다녀온 것처럼 쓰지 않기.
 
 사실 규칙 (가장 중요)
 - 제공된 수집 자료에 있는 사실만 쓰세요. 날짜·금액·이름은 자료에 적힌 그대로.
@@ -79,6 +91,7 @@ def write_cards(cfg: dict, category: dict, gathered: dict, feedback: str | None 
     system = SYSTEM.format(
         tone=cfg["tone"].strip(), min_s=c["min_slides"], max_s=c["max_slides"],
         t_max=c["title_max_chars"], b_max=c["body_max_chars"], label=category["label"],
+        label_en=category["label_en"],
     )
     user = [
         f"오늘: {now_kst():%Y-%m-%d}",

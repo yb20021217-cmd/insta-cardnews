@@ -10,9 +10,9 @@ import os
 
 import requests
 
-from common import extract_json, history, now_kst
+from common import covered_names, extract_json, now_kst
 
-GATHER_PROMPT = """당신은 미술 전문 리서처입니다. 오늘은 {today} 입니다.
+GATHER_PROMPT = """당신은 예술과 공간 전문 리서처입니다. 오늘은 {today} 입니다.
 아래 조건에 맞는 '{label}' 소식을 웹에서 찾아 주세요.
 
 조건: {brief}
@@ -23,8 +23,18 @@ GATHER_PROMPT = """당신은 미술 전문 리서처입니다. 오늘은 {today}
 규칙
 - 반드시 공식 출처(기관·미술관·갤러리·주최 측 페이지, 신뢰할 만한 언론)로 확인한 사실만 쓰세요.
 - 날짜·장소·금액·자격 같은 숫자와 고유명사는 출처에 적힌 그대로 옮기세요.
+- 사람·기관·작품·장소의 공식 영어 표기가 있으면 facts 에 함께 적으세요.
 - 확인하지 못한 것은 추측하지 말고 "unverified" 목록에 적으세요.
 - 가장 적합한 1건을 pick 에, 대안 2건을 alternates 에 넣으세요.
+
+사진 후보 (images, 최대 6장)
+- 공식 기관이나 원저작자가 올린 페이지에서, 이용 조건이 적힌 사진만 찾으세요. 공공누리, 한국관광공사·지자체·공공기관
+  자료실, 위키미디어 공용처럼 사진마다 조건이 표시된 곳을 먼저 보세요.
+- page_url 은 그 사진과 이용 조건이 함께 보이는 페이지, image_url 은 원본 크기 사진 파일의 https 주소.
+- license 는 페이지에 적힌 그대로 다음 중 하나: KOGL-0, KOGL-1, KOGL-2, KOGL-3, KOGL-4, CC0, PDM, CC-BY, CC-BY-SA,
+  CC-BY-NC, CC-BY-ND, PRESS(보도·홍보용), UNKNOWN. 확실하지 않으면 UNKNOWN. 추측하지 마세요.
+- subject 는 사진에 주로 보이는 것: building, interior, landscape, artwork(작품이 보이면), person(알아볼 수 있는 사람이 있으면), performance.
+- 다른 장소나 다른 대상의 사진을 대신 넣지 마세요. 없으면 빈 목록으로 두세요.
 
 아래 JSON 하나로만 답하세요 (설명 문장 없이):
 {{
@@ -39,12 +49,14 @@ GATHER_PROMPT = """당신은 미술 전문 리서처입니다. 오늘은 {today}
     "sources": [{{"title": "", "url": "https://..."}}]
   }},
   "alternates": [{{"name": "", "official_url": "", "why": ""}}],
-  "unverified": ["확인 못 한 점"]
+  "unverified": ["확인 못 한 점"],
+  "images": [{{"shows": "무엇을 찍은 사진인지", "subject": "building", "page_url": "https://...", "image_url": "https://...",
+              "license": "KOGL-1", "credit": "기관명, 작성자, 연도"}}]
 }}"""
 
 
 def _prompt(cfg: dict, category: dict, topic: str | None) -> str:
-    done = [h.get("name") for h in history()[-40:]] or ["없음"]
+    done = covered_names() or ["없음"]
     return GATHER_PROMPT.format(
         today=now_kst().strftime("%Y년 %m월 %d일"),
         label=category["label"],
@@ -84,7 +96,8 @@ def gather_claude(cfg: dict, prompt: str) -> dict:
     client = anthropic.Anthropic()
     model = cfg["models"]["write"]
     messages = [{"role": "user", "content": prompt}]
-    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 8}]
+    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 8},
+             {"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 8, "max_content_tokens": 12000}]
     for _ in range(4):  # pause_turn 이면 이어서 진행
         resp = client.messages.create(
             model=model, max_tokens=16000, messages=messages, tools=tools,
