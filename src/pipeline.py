@@ -95,7 +95,7 @@ def cmd_draft(a, cfg):
     cat, draft_id, d, gathered, found = _pick_with_photos(cfg, cat, a.topic, switch=not a.category)
     write_json(d / "gather.json", gathered)
     write_json(d / "photos.json", found)
-    cards = write_cards(cfg, cat, gathered, photos=len(found["used"]))
+    cards = write_cards(cfg, cat, gathered, photos=[p["shows"] for p in found["used"]])
     cards["category_key"] = cat["key"]
     photos.assign(cards, found)
     write_json(d / "cards.json", cards)
@@ -114,7 +114,7 @@ def cmd_revise(a, cfg):
     cat = category_by_key(cfg, meta["category"])
     prev = read_json(d / "cards.json")
     cards = write_cards(cfg, cat, read_json(d / "gather.json"), feedback=a.feedback, previous=prev,
-                        photos=len(read_json(d / "photos.json", {}).get("used", [])))
+                        photos=[p["shows"] for p in read_json(d / "photos.json", {}).get("used", [])])
     cards["category_key"] = cat["key"]
     photos.assign(cards, read_json(d / "photos.json", {}))
     write_json(d / "cards.json", cards)

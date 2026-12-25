@@ -87,10 +87,10 @@ SYSTEM = """당신은 한국의 예술과 공간을 소개하는 인스타그램
 
 
 def write_cards(cfg: dict, category: dict, gathered: dict, feedback: str | None = None,
-                previous: dict | None = None, photos: int = 0) -> dict:
+                previous: dict | None = None, photos: list[str] = ()) -> dict:
     c = cfg["cards"]
     # 장마다 다른 사진을 쓰므로 장 수를 사진 수에 맞춥니다 (마지막 장은 표지 사진의 흑백)
-    max_s = min(c["max_slides"], max(c["min_slides"], photos + 1)) if photos else c["max_slides"]
+    max_s = min(c["max_slides"], max(c["min_slides"], len(photos) + 1)) if photos else c["max_slides"]
     system = SYSTEM.format(
         tone=cfg["tone"].strip(), min_s=c["min_slides"], max_s=max_s,
         t_max=c["title_max_chars"], b_max=c["body_max_chars"], label=category["label"],
@@ -102,6 +102,11 @@ def write_cards(cfg: dict, category: dict, gathered: dict, feedback: str | None 
         "수집 자료(JSON):",
         str(gathered),
     ]
+    if photos:
+        user += ["", "앞 장부터 차례로 들어갈 사진 (마지막 장에는 1번 사진이 흑백으로 다시 들어감):",
+                 *[f"{n}. {shows}" for n, shows in enumerate(photos, start=1)],
+                 "사진 설명을 카드에 옮기지는 말고, 그 장의 내용이 사진과 어긋나지 않게만 순서를 정하세요. "
+                 "사진에 없는 건물이나 작품을 사진 속 장면처럼 소개하지 마세요. 사진 설명은 자료가 아니므로 사실의 근거로 쓰지 마세요."]
     if previous and feedback:
         user += ["", "이전에 만든 카드(JSON):", str(previous),
                  "", f"사용자 수정 요청: {feedback}",

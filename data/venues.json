@@ -21,15 +21,15 @@
   {"ko": ["세종문화회관"], "en": ["Sejong Center for the Performing Arts", "Sejong Center"], "for": ["exhibition", "artist", "performance", "space", "contest"]},
   {"ko": ["국립극장"], "en": ["National Theater of Korea"], "for": ["performance", "space", "contest"]},
   {"ko": ["명동예술극장"], "en": ["Myeongdong Theater"], "for": ["performance", "space"]},
-  {"ko": ["뮤지엄 산"], "en": ["Museum SAN"], "for": ["exhibition", "space"], "photos": [
-    {"shows": "뮤지엄 산 실내", "license": "CC-BY", "page_url": "https://www.flickr.com/photos/73479994@N00/52929742184", "image_url": "https://live.staticflickr.com/65535/52929742184_f772d0a869_b.jpg", "credit": "lazy fri13th, Flickr", "subject": "interior"},
-    {"shows": "뮤지엄 산 스톤가든", "license": "CC-BY", "page_url": "https://www.flickr.com/photos/73479994@N00/52929975795", "image_url": "https://live.staticflickr.com/65535/52929975795_7b351393fc_b.jpg", "credit": "lazy fri13th, Flickr", "subject": "landscape"},
-    {"shows": "뮤지엄 산 복도", "license": "CC-BY", "page_url": "https://www.flickr.com/photos/73479994@N00/52929003357", "image_url": "https://live.staticflickr.com/65535/52929003357_e0ef05fe22_b.jpg", "credit": "lazy fri13th, Flickr", "subject": "interior"},
-    {"shows": "뮤지엄 산 스톤가든", "license": "CC-BY", "page_url": "https://www.flickr.com/photos/73479994@N00/52929975715", "image_url": "https://live.staticflickr.com/65535/52929975715_d5e0da43aa_b.jpg", "credit": "lazy fri13th, Flickr", "subject": "landscape"},
-    {"shows": "뮤지엄 산 숲길", "license": "CC-BY", "page_url": "https://www.flickr.com/photos/73479994@N00/52929003517", "image_url": "https://live.staticflickr.com/65535/52929003517_818e7a61ac_b.jpg", "credit": "lazy fri13th, Flickr", "subject": "landscape"}
-  ]},
   {"ko": ["남산골한옥마을", "남산골 한옥마을", "남산한옥마을"], "en": ["Namsangol Hanok Village"], "for": ["performance", "space"]},
-  {"ko": ["창덕궁"], "en": ["Changdeokgung Palace"], "for": ["space", "performance"]},
+  {"ko": ["창덕궁"], "en": ["Changdeokgung Palace"], "for": ["space", "performance"], "photos": [
+    {"shows": "창덕궁 후원 존덕정", "license": "CC-BY", "page_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_(67)_(41114945701).jpg", "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_%2867%29_%2841114945701%29.jpg", "credit": "Richard Mortel, Wikimedia Commons", "subject": "landscape"},
+    {"shows": "창덕궁 후원 부용지와 주합루", "license": "CC-BY", "page_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_(36)_(26242214927).jpg", "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_%2836%29_%2826242214927%29.jpg", "credit": "Richard Mortel, Wikimedia Commons", "subject": "landscape"},
+    {"shows": "창덕궁 진선문", "license": "CC-BY", "page_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_(12)_(41113902541).jpg", "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_%2812%29_%2841113902541%29.jpg", "credit": "Richard Mortel, Wikimedia Commons", "subject": "building"},
+    {"shows": "창덕궁 전각 외관", "license": "CC-BY", "page_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_(117)_(39305609460).jpg", "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_%28117%29_%2839305609460%29.jpg", "credit": "Richard Mortel, Wikimedia Commons", "subject": "building"},
+    {"shows": "창덕궁 기와와 단청", "license": "CC-BY", "page_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_(90)_(26243116477).jpg", "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_%2890%29_%2826243116477%29.jpg", "credit": "Richard Mortel, Wikimedia Commons", "subject": "building"},
+    {"shows": "창덕궁 후원 부용지", "license": "CC-BY", "page_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_(38)_(41070547652).jpg", "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_%2838%29_%2841070547652%29.jpg", "credit": "Richard Mortel, Wikimedia Commons", "subject": "landscape"}
+  ]},
   {"ko": ["경복궁"], "en": ["Gyeongbokgung Palace"], "for": ["space", "performance"]},
   {"ko": ["창경궁"], "en": ["Changgyeonggung Palace"], "for": ["space", "performance"]},
   {"ko": ["운현궁"], "en": ["Unhyeongung"], "for": ["space", "performance"]},
