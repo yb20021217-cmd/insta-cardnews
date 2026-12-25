@@ -3,7 +3,7 @@ name: 카드뉴스 초안 만들기
 
 on:
   schedule:
-    - cron: "0 1 * * 1,4"   # 매주 월·목 오전 10시(한국 시간). 바꾸려면 crontab.guru 참고
+    - cron: "0 1 * * 1-5"   # 평일 오전 10시(한국 시간). 바꾸려면 crontab.guru 참고
   workflow_dispatch:
     inputs:
       category:
