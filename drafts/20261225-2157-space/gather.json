@@ -1,0 +1,83 @@
+{
+  "pick": {
+    "name": "미메시스 아트 뮤지엄",
+    "summary": "파주 출판도시에 있는 미메시스 아트 뮤지엄은 알바루 시자(Álvaro Siza)와 카를루스 카스타녜이라(Carlos Castanheira)가 설계한 미술관입니다. 출판사 열린책들이 운영하며, 건축과 책, 미술을 한자리에서 볼 수 있습니다. 지금 방문하면 '보이저(VOYAGER)'를 주제로 한 컬렉션 전시 두 편을 1층과 3층에서 볼 수 있고, 두 전시 모두 2027년 2월 14일에 끝납니다. 겨울철에는 오전 9시에 열어 오후 6시에 닫으며, 정해진 휴관 요일은 없습니다.",
+    "facts": [
+      "공식 영어 표기: Mimesis Art Museum",
+      "설계: Álvaro Siza + Carlos Castanheira (건축 매체 Thisispaper의 표기)",
+      "운영 주체: 열린책들(민간)",
+      "대지 규모: 1,400평",
+      "주소: 경기도 파주시 문발로 253 / 전화: 031-955-4100",
+      "겨울 운영 시간(2026년 12월~2027년 2월): 오전 9시~오후 6시",
+      "5월 1일~10월 31일 운영 시간: 10:00~19:00 (파주시 관광 페이지·파주아트넷)",
+      "휴관일: 정기 휴관일 없음. 임시로 쉬는 날이 있을 수 있어 방문 전 홈페이지 확인 필요",
+      "1층 전시: 《BOOK+IMAGE 14 : 보이저-데어 VOYAGER-THERE》. 김윤섭, 김중만, 박찬우, 이혜승, 크레이그 톰슨, 호세 무뇨스 등 작가 6명의 책 표지·삽화·사진·회화",
+      "3층 전시: 《2026 MIMESIS COLLECTION : 보이저-히어 VOYAGER-HERE》. 강석호, 류제비, 민병헌, 박은하, 배민영, 송수민, 윤석원, 이흠, 장재민, 정우재, 정직성, 홍순명, 황원해 등 작가 13명",
+      "두 전시의 기간: 2026년 11월 4일~2027년 2월 14일"
+    ],
+    "key_dates": {
+      "start": "2026-11-04",
+      "end": "2027-02-14",
+      "deadline": ""
+    },
+    "place": "경기도 파주시 문발로 253",
+    "venue": {
+      "ko": [
+        "미메시스 아트 뮤지엄"
+      ],
+      "en": [
+        "Mimesis Art Museum",
+        "Mimesis Museum"
+      ]
+    },
+    "price_or_benefit": "파주시 관광 페이지 기준 성인 10,000원, 중·고등학생 8,000원, 8~13세 5,000원, 단체(20인 이상 사전예약) 9,000원, 복지카드 소지자 8,000원. 출처마다 금액이 달라 방문 전 확인 필요",
+    "official_url": "https://mimesisartmuseum.co.kr/%ED%98%84%EC%9E%AC-%EC%A0%84%EC%8B%9C-Current",
+    "sources": [
+      {
+        "title": "파주에서신문 - 미메시스 아트 뮤지엄, '보이저' 주제로 두 개의 탐색적 전시 선봬 (2026.11.24)",
+        "url": "https://www.atpaju.com/news/articleView.html?idxno=48069"
+      },
+      {
+        "title": "파주시 관광 페이지 - 박물관",
+        "url": "https://tour.paju.go.kr/user/tour/place/BD_tourPlaceInfoView.do?menuCode=8&cntntsSn=2101"
+      },
+      {
+        "title": "파주아트넷 - 미메시스 아트 뮤지엄",
+        "url": "http://www.pajuart.net/artspace/?bmode=view&idx=17027390"
+      },
+      {
+        "title": "Thisispaper - Mimesis Art Museum by Álvaro Siza + Carlos Castanheira",
+        "url": "https://www.thisispaper.com/mag/mimesis-museum-alvaro-siza-carlos-castanheira"
+      },
+      {
+        "title": "TC Cuadernos - Mimesis Museum in Paju Book City, South Korea",
+        "url": "https://www.tccuadernos.com/en/cultural-and-leisure/223-mimesis-museum.html"
+      }
+    ]
+  },
+  "alternates": [
+    {
+      "name": "유동룡미술관 (ITAMI JUN MUSEUM)",
+      "official_url": "https://itamijunmuseum.com/sub04/sub01.php",
+      "why": "건축가 이타미 준(유동룡)의 이름을 딴 제주시 한림읍 용금로 906-10의 미술관입니다. 공식 홈페이지 기준 10:00~18:00(입장 마감 17:00)에 열고, 매주 월요일과 1월 1일에 쉽니다. 사전 예약자가 우선 입장하며 관람객 전용 티 라운지가 있습니다."
+    },
+    {
+      "name": "F1963",
+      "official_url": "https://www.f1963.org/ko/?c=contact&s=2",
+      "why": "고려제강의 옛 수영공장을 고쳐 만든 부산 수영구 구락로123번길 20의 복합문화공간입니다. 서점, 예술 전문 도서관, 정원 '달빛가든'이 모여 있어 재생 건축 사례로 볼 만합니다. 공식 홈페이지의 전체 운영 시간은 매일 09:00~24:00이며, 시설마다 시간이 다릅니다."
+    }
+  ],
+  "unverified": [
+    "관람료: 성인 요금이 파주시 관광 페이지는 10,000원, 파주아트넷은 8,000원, 전시 정보 사이트 Seoul ArtRadar는 11,000원으로 서로 다르며, 미술관 공식 페이지에서 현재 금액을 확인하지 못함",
+    "검색 도구의 사용 한도로 미술관 공식 홈페이지 본문을 열지 못함. 겨울 운영 시간과 전시 정보는 파주에서신문 기사 본문으로, 요금·주소·운영 주체·설계자는 검색 결과에 표시된 내용으로만 확인함",
+    "휴관일: 오래된 갤러리 안내나 여행 정보 사이트에는 월요일 또는 월·화요일 휴관으로 적힌 곳이 있으나, 최신 기사·파주시·파주아트넷을 따라 정기 휴관일 없음으로 적음",
+    "2026년 12월 25일과 연말연시의 임시 휴관 여부",
+    "입장 마감 시각, 카페·서점 등 부대시설의 현재 운영 여부",
+    "개관 연도, 연면적, 자연 채광과 곡면 등 건축의 세부 특징",
+    "설계자 이름의 한글 표기(알바루 시자, 카를루스 카스타녜이라)는 공식 표기인지 확인하지 못함",
+    "사진: 이용 조건이 함께 표시된 사진 페이지를 확인하지 못해 images를 비워 둠",
+    "대안 2곳의 설계자와 현재 입장료"
+  ],
+  "images": [],
+  "gathered_by": "claude-web-search:claude-opus-5-6"
+}

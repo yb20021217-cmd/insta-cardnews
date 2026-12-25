@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>미메시스 아트 뮤지엄</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root { --f-title: "Pretendard"; --f-body: "Pretendard"; --f-latin: "Pretendard"; --bg: #141414; --text: #FFFFFF; --mx: 72px; --tag: 28px; --cover-title: 88px; --cover-en: 38px; --slide-title: 50px; --slide-title-en: 32px; --body: 36px; --body-en: 28px; --info-label: 26px; --caption: 22px; --footer: 24px; }
+/* 매거진 디자인 — 값(색·크기·서체)은 theme.json 에서 --변수로 들어옵니다. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #000; }
+
+.slide {
+  position: relative;
+  width: 1080px; height: 1350px;
+  margin: 0 auto; overflow: hidden;
+  background: var(--bg); color: var(--text);
+  font-family: var(--f-body), sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+/* 브라우저에서 볼 때만 장 사이를 띄움 (캡처는 .slide 만 찍음) */
+.slide + .slide { margin-top: 48px; }
+
+/* 모든 장: 사진을 꽉 채우고 아래만 어둡게 */
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bg[src^="{{"] { display: none; } /* {{IMAGE_URL}} 을 아직 안 바꿨을 때 */
+.dim { position: absolute; inset: 0; background: #000; }
+.scrim {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 62%;
+  background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.62) 42%, rgba(0,0,0,0) 100%);
+}
+
+/* 글은 모두 아래쪽 한 덩어리. 한국어를 크게, 영어를 바로 아래 작게 */
+.copy { position: absolute; left: var(--mx); right: var(--mx); bottom: 150px; }
+.tag { font-size: var(--tag); line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 22px; }
+.tag span { font-weight: 400; opacity: 0.75; margin-left: 14px; }
+h1 { font-family: var(--f-title), sans-serif; font-size: var(--cover-title); line-height: 1.2; font-weight: 800; letter-spacing: -0.04em; }
+.h1-en { font-size: var(--cover-en); line-height: 1.35; font-weight: 500; letter-spacing: -0.015em; margin-top: 24px; opacity: 0.92; }
+h2 { font-family: var(--f-title), sans-serif; font-size: var(--slide-title); line-height: 1.3; font-weight: 700; letter-spacing: -0.03em; }
+.h2-en { font-size: var(--slide-title-en); line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; margin-top: 6px; opacity: 0.85; }
+.ko { font-size: var(--body); line-height: 1.55; letter-spacing: -0.015em; margin-top: 26px; }
+.en { font-size: var(--body-en); line-height: 1.5; letter-spacing: -0.005em; margin-top: 18px; opacity: 0.8; }
+.credit { font-size: var(--caption); line-height: 1.5; opacity: 0.65; margin-top: 20px; }
+
+/* info 장: 박스 없이 얇은 선으로만 구분 */
+.facts { margin-top: 34px; }
+.facts > div { display: grid; grid-template-columns: 250px 1fr; border-top: 1px solid rgba(255,255,255,0.28); padding: 20px 0; }
+.facts dt { font-size: var(--info-label); line-height: 1.5; font-weight: 500; opacity: 0.7; }
+.facts dd { font-size: var(--body); line-height: 1.35; letter-spacing: -0.015em; }
+.facts dd span { display: block; font-size: calc(var(--body-en) - 2px); line-height: 1.4; letter-spacing: 0; margin-top: 4px; opacity: 0.75; }
+
+.foot {
+  position: absolute; left: var(--mx); right: var(--mx); bottom: 62px;
+  display: flex; justify-content: space-between;
+  font-size: var(--footer); line-height: 1.3; opacity: 0.7;
+}
+.foot .no { font-family: var(--f-latin), sans-serif; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<section class="slide cover"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><p class="tag">예술 공간<span>Art space in Paju</span></p><h1>알바루 시자의 미술관<br>파주에서 보는 전시</h1><p class="h1-en">An Álvaro Siza museum<br>in Paju, with two shows on view</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">1 / 7</span></footer></section>
+<section class="slide text"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><h2>두 건축가가 설계한 미술관</h2><p class="h2-en">Designed by two architects</p><p class="ko">파주 출판도시에 있는 미술관입니다.<br>알바루 시자와 카를루스 카스타녜이라가<br>함께 설계했습니다.</p><p class="en">The museum stands in Paju Book City.<br>It was designed by Álvaro Siza<br>and Carlos Castanheira.</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">2 / 7</span></footer></section>
+<section class="slide text"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><h2>출판사가 운영하는 미술관</h2><p class="h2-en">A museum run by a publisher</p><p class="ko">출판사 열린책들이 운영합니다.<br>1,400평 대지에 자리한 이곳에서<br>건축과 책, 미술을 함께 볼 수 있습니다.</p><p class="en">Korean publisher Yeollin Chaekdeul runs the museum.<br>Architecture, books and art share one site<br>of 1,400 pyeong (about 4,600 sq m).</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">3 / 7</span></footer></section>
+<section class="slide text"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><h2>1층, 책과 이미지</h2><p class="h2-en">First floor: books and images</p><p class="ko">《보이저-데어》는 책 표지와 삽화,<br>사진, 회화를 선보입니다. 김중만, 이혜승,<br>호세 무뇨스 등 작가 6명이 참여합니다.</p><p class="en">VOYAGER-THERE brings together book covers,<br>illustrations, photographs and paintings<br>by six artists.</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">4 / 7</span></footer></section>
+<section class="slide text"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><h2>3층, 작가 13명의 소장품전</h2><p class="h2-en">Third floor: 13 artists</p><p class="ko">《보이저-히어》는 2026년 컬렉션 전시입니다.<br>강석호, 민병헌, 정직성, 홍순명 등<br>작가 13명을 소개합니다.</p><p class="en">VOYAGER-HERE is the museum&#x27;s 2026<br>collection exhibition, featuring 13 artists.</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">5 / 7</span></footer></section>
+<section class="slide info"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><h2>관람 정보</h2><p class="h2-en">Visitor information</p><dl class="facts"><div><dt>기간 Dates</dt><dd>2026년 11월 4일~2027년 2월 14일<span>4 Nov 2026 – 14 Feb 2027</span></dd></div><div><dt>시간 Hours</dt><dd>오전 9시~오후 6시 (12~2월)<span>9 am – 6 pm (Dec–Feb)</span></dd></div><div><dt>장소 Address</dt><dd>경기도 파주시 문발로 253<span>253 Munbal-ro, Paju-si, Gyeonggi-do</span></dd></div><div><dt>요금 Admission</dt><dd>성인 10,000원 (방문 전 확인)<span>Adults KRW 10,000 (check before visiting)</span></dd></div></dl><p class="credit">출처 Source: 파주에서신문 · 파주시 관광 페이지</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">6 / 7</span></footer></section>
+<section class="slide closing"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><h2>저장해 두고<br>2월 14일까지 들러 보세요</h2><p class="h2-en">Save this and visit<br>by 14 February</p><p class="ko">정기 휴관일은 없으나 임시 휴관이 있을 수 있습니다.<br>방문 전 홈페이지에서 휴관일과 요금을 확인해 주세요.</p><p class="en">There is no regular closing day, but the museum may close at times.<br>Check its website for closures and admission fees.</p><p class="credit">출처 Source: 파주에서신문 · 파주시 관광 페이지 · 파주아트넷 · Thisispaper · TC Cuadernos</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">7 / 7</span></footer></section>
+</body>
+</html>
