@@ -1,0 +1,66 @@
+{
+  "used": [
+    {
+      "file": "photo-1.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Richard Mortel, Wikimedia Commons",
+      "shows": "창덕궁 후원 존덕정",
+      "subject": "landscape",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_(67)_(41114945701).jpg",
+      "checked": "2026-12-25"
+    },
+    {
+      "file": "photo-2.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Richard Mortel, Wikimedia Commons",
+      "shows": "창덕궁 후원 부용지와 주합루",
+      "subject": "landscape",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_(36)_(26242214927).jpg",
+      "checked": "2026-12-25"
+    },
+    {
+      "file": "photo-3.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Richard Mortel, Wikimedia Commons",
+      "shows": "창덕궁 진선문",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_(12)_(41113902541).jpg",
+      "checked": "2026-12-25"
+    },
+    {
+      "file": "photo-4.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Richard Mortel, Wikimedia Commons",
+      "shows": "창덕궁 전각 외관",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_(117)_(39305609460).jpg",
+      "checked": "2026-12-25"
+    },
+    {
+      "file": "photo-5.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Richard Mortel, Wikimedia Commons",
+      "shows": "창덕궁 기와와 단청",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_(90)_(26243116477).jpg",
+      "checked": "2026-12-25"
+    },
+    {
+      "file": "photo-6.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Richard Mortel, Wikimedia Commons",
+      "shows": "창덕궁 후원 부용지",
+      "subject": "landscape",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Palace%2C_Seoul%2C_constructd_in_1405_(38)_(41070547652).jpg",
+      "checked": "2026-12-25"
+    }
+  ],
+  "needs_permission": [],
+  "notes": []
+}

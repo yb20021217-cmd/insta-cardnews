@@ -1,0 +1,151 @@
+{
+  "category": "예술 공간",
+  "name": "창덕궁 (Changdeokgung Palace)",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "지형을 따라 지은\n궁궐, 창덕궁",
+      "title_en": "Changdeokgung,\na palace that follows the land",
+      "tag": "예술 공간",
+      "tag_en": "Art space in Seoul",
+      "image_caption": "존덕정 Jondeokjeong",
+      "image": "photo-1.jpg",
+      "photo_credit": "사진 Photo: Richard Mortel, Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "type": "text",
+      "title": "부용지와 주합루",
+      "title_en": "Buyongji Pond and Juhamnu Pavilion",
+      "body": "정조가 즉위한 1776년,\n후원의 연못 부용지 일원에\n주합루와 규장각을 지었습니다.",
+      "body_en": "In 1776, the year King Jeongjo took the throne,\nJuhamnu Pavilion and Gyujanggak Library\nwere built around the pond Buyongji.",
+      "image": "photo-2.jpg",
+      "photo_credit": "사진 Photo: Richard Mortel, Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "type": "text",
+      "title": "왕들이 더 오래 머문 궁",
+      "title_en": "Where kings stayed longer",
+      "body": "1405년 경복궁의 이궁으로 창건됐습니다.\n1610년 궁궐 중 처음으로 다시 지어진 뒤\n약 270년 동안 실질적인 법궁이었습니다.",
+      "body_en": "Founded in 1405 as a secondary palace.\nRebuilt in 1610, before any other palace, it was\nthe main royal residence for some 270 years.",
+      "image_caption": "진선문 Jinseonmun Gate",
+      "image": "photo-3.jpg",
+      "photo_credit": "사진 Photo: Richard Mortel, Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "type": "text",
+      "title": "지형과 어우러진 건축",
+      "title_en": "Built in harmony with its site",
+      "body": "인위적인 구조를 따르지 않고\n주변 지형에 어울리게 지었습니다.\n1997년 유네스코 세계유산에 등재됐습니다.",
+      "body_en": "Rather than follow an imposed plan,\nthe palace was built to suit its surroundings.\nUNESCO World Heritage since 1997.",
+      "image": "photo-4.jpg",
+      "photo_credit": "사진 Photo: Richard Mortel, Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "type": "text",
+      "title": "해설과 함께 걷기",
+      "title_en": "Walk with a guide",
+      "body": "전각 해설은 약 50분, 예약 없이 듣습니다.\n한국어 해설은 화~일요일 하루 네 번,\n09:30·11:30·13:30·15:30에 시작합니다.",
+      "body_en": "Palace tours take about 50 minutes, no booking.\nIn English: Tue–Sun at 10:15 and 13:15.\nMeet across from Injeongmun Gate.",
+      "image": "photo-5.jpg",
+      "photo_credit": "사진 Photo: Richard Mortel, Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "type": "info",
+      "title": "관람 정보",
+      "title_en": "Visitor information",
+      "items": [
+        {
+          "label": "장소",
+          "label_en": "Address",
+          "value": "서울 종로구 율곡로 99, 안국역 3번 출구",
+          "value_en": "99 Yulgok-ro, Jongno-gu, Seoul (Anguk Stn. Exit 3)"
+        },
+        {
+          "label": "시간",
+          "label_en": "Hours",
+          "value": "11~1월 09:00~17:30, 월요일 휴궁",
+          "value_en": "09:00–17:30 in Nov–Jan, closed Mondays"
+        },
+        {
+          "label": "요금",
+          "label_en": "Admission",
+          "value": "전각 3,000원, 후원 5,000원 별도",
+          "value_en": "Palace KRW 3,000, Secret Garden KRW 5,000 extra"
+        },
+        {
+          "label": "후원",
+          "label_en": "Secret Garden",
+          "value": "시간별 입장, 회당 100명",
+          "value_en": "Timed entry, 100 per session"
+        }
+      ],
+      "image": "photo-6.jpg",
+      "photo_credit": "사진 Photo: Richard Mortel, Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "type": "closing",
+      "title": "저장해 두고\n후원 예약 때 꺼내 보세요",
+      "title_en": "Save this\nfor your Secret Garden booking",
+      "body": "후원 예매는 관람 6일 전 오전 10시에 열립니다.\n1월까지 입장은 오후 4시 30분에 마감합니다.",
+      "body_en": "Garden booking opens six days ahead at 10:00.\nThrough January, last entry is at 16:30.",
+      "sources": [
+        "국가유산청 궁능유적본부"
+      ],
+      "image": "photo-1.jpg",
+      "mono": true,
+      "photo_credit": "사진 Photo: Richard Mortel, Wikimedia Commons / CC BY 2.0"
+    }
+  ],
+  "caption": "지형을 따라 지은 궁궐, 창덕궁\n\n창덕궁은 1405년 경복궁의 이궁으로 창건됐습니다. 임진왜란으로 소실된 뒤 1610년 궁궐 중 처음으로 다시 지어졌고, 약 270년 동안 실질적인 법궁 역할을 했습니다. 주변 지형과 어우러지게 지은 점을 평가받아 1997년 유네스코 세계유산에 등재됐습니다. 후원은 시간별로 입장하는 제한 관람이며, 옥류천 지역은 보수 정비로 현재 개방하지 않습니다.\n장소: 서울 종로구 율곡로 99 | 11~1월 09:00~17:30(입장 마감 16:30), 월요일 휴궁 | 전각 3,000원, 후원 5,000원 별도 | 문의 02-3668-2300 | royal.khs.go.kr\n\nChangdeokgung was founded in 1405 as a secondary palace to Gyeongbokgung. Rebuilt in 1610, before any other palace, it served as the main royal residence for some 270 years and became a UNESCO World Heritage site in 1997. The Secret Garden is open by timed entry only, with English tours at 10:30, 11:30 and 14:30 from December to February. The Ongnyucheon area is closed for repair.\n99 Yulgok-ro, Jongno-gu, Seoul | 09:00–17:30 in November–January (last entry 16:30), closed Mondays | Palace KRW 3,000, Secret Garden KRW 5,000 extra | royal.khs.go.kr",
+  "hashtags": [
+    "#창덕궁",
+    "#창덕궁후원",
+    "#서울여행",
+    "#궁궐",
+    "#유네스코세계유산",
+    "#Changdeokgung",
+    "#SecretGarden",
+    "#SeoulPalace",
+    "#KoreanArchitecture",
+    "#VisitSeoul"
+  ],
+  "sources": [
+    {
+      "title": "궁능유적본부 - 창덕궁 소개·역사",
+      "url": "https://royal.khs.go.kr/ROYAL/contents/R102010000.do"
+    },
+    {
+      "title": "궁능유적본부 - 창덕궁 관람시간",
+      "url": "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+    },
+    {
+      "title": "궁능유적본부 - 창덕궁 관람요금",
+      "url": "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+    },
+    {
+      "title": "궁능유적본부 - 창덕궁 관람 안내",
+      "url": "https://royal.khs.go.kr/ROYAL/contents/R704000000.do"
+    },
+    {
+      "title": "궁능유적본부 - 창덕궁 해설안내",
+      "url": "https://royal.khs.go.kr/ROYAL/contents/R706020000.do"
+    },
+    {
+      "title": "궁능유적본부 - 창덕궁 오시는 길",
+      "url": "https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=cdg"
+    },
+    {
+      "title": "Royal Palaces and Tombs Center - Changdeokgung Palace and Its History",
+      "url": "https://royal.khs.go.kr/ENG/contents/E102010000.do"
+    }
+  ],
+  "check_points": [
+    "관람 시간은 달마다 다릅니다. 2월에 게시한다면 09:00~18:00(입장 마감 17:00)으로 바꿔야 합니다.",
+    "창덕궁 전각·후원 예약 서비스가 2026년 12월 28일(월) 17:00~23:00에 중단됩니다. 그 시간에 올리면 예약이 안 될 수 있습니다.",
+    "월요일이 공휴일이면 문을 열고 그다음 평일에 쉽니다.",
+    "전각 요금 3,000원은 내국인 만 25~64세, 외국인 만 19~64세 기준입니다.",
+    "전각 한국어 해설은 3~10월에 16:30이 하루 한 번 더 있습니다. 3월 이후 게시한다면 고쳐야 합니다.",
+    "표지 사진의 정자(존덕정), 부용지, 진선문 이름은 사진을 보고 붙였습니다."
+  ],
+  "category_key": "space"
+}

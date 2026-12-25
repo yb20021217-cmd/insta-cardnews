@@ -1,0 +1,44 @@
+{
+  "pick": {
+    "name": "창덕궁 전각과 후원",
+    "venue": {
+      "ko": [
+        "창덕궁"
+      ],
+      "en": [
+        "Changdeokgung Palace"
+      ]
+    }
+  },
+  "gathered_by": "공식 누리집 직접 확인",
+  "sources": [
+    {
+      "title": "궁능유적본부 - 창덕궁 소개·역사",
+      "url": "https://royal.khs.go.kr/ROYAL/contents/R102010000.do"
+    },
+    {
+      "title": "궁능유적본부 - 창덕궁 관람시간",
+      "url": "https://royal.khs.go.kr/ROYAL/contents/R702000000.do"
+    },
+    {
+      "title": "궁능유적본부 - 창덕궁 관람요금",
+      "url": "https://royal.khs.go.kr/ROYAL/contents/R703000000.do"
+    },
+    {
+      "title": "궁능유적본부 - 창덕궁 관람 안내",
+      "url": "https://royal.khs.go.kr/ROYAL/contents/R704000000.do"
+    },
+    {
+      "title": "궁능유적본부 - 창덕궁 해설안내",
+      "url": "https://royal.khs.go.kr/ROYAL/contents/R706020000.do"
+    },
+    {
+      "title": "궁능유적본부 - 창덕궁 오시는 길",
+      "url": "https://royal.khs.go.kr/ROYAL/contents/R707000000.do?schGroupCode=cdg"
+    },
+    {
+      "title": "Royal Palaces and Tombs Center - Changdeokgung Palace and Its History",
+      "url": "https://royal.khs.go.kr/ENG/contents/E102010000.do"
+    }
+  ]
+}
