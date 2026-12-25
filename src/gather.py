@@ -96,7 +96,8 @@ def gather_claude(cfg: dict, prompt: str) -> dict:
     if resp.stop_reason not in ("end_turn",):
         raise RuntimeError(f"Claude 수집이 끝나지 않았습니다: {resp.stop_reason}")
     texts = [b.text for b in resp.content if b.type == "text"]
-    data = extract_json(texts[-1] if len(texts) == 1 else "\n".join(texts))
+    # 인용이 붙으면 답변 하나가 여러 조각으로 나뉘어 오므로 그대로 이어 붙입니다
+    data = extract_json("".join(texts))
     data["gathered_by"] = f"claude-web-search:{model}"
     return data
 

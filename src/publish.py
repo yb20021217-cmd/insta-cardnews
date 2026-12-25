@@ -1,7 +1,7 @@
-"""4단계: 인스타그램 캐러셀 게시 (Instagram API with Instagram Login).
+"""4단계: 인스타그램 캐러셀 게시 (Instagram API with Unified Login).
 
 필요한 값 (GitHub Secrets):
-  IG_ACCESS_TOKEN  — 인스타 비즈니스/크리에이터 계정의 장기 토큰
+  IG_ACCESS_TOKEN  — 인스타 비즈니스/크리에이터 계정에 게시할 수 있는 토큰
   IG_USER_ID       — 인스타 계정 ID (설정 가이드 참고)
 
 이미지는 인스타 서버가 직접 내려받을 수 있는 공개 JPEG 주소여야 합니다.
@@ -58,7 +58,12 @@ class IG:
                             children=",".join(children), caption=caption)["id"]
         self.wait_ready(parent)
         media = self._post(f"{self.user}/media_publish", creation_id=parent)
-        info = self._get(media["id"], fields="permalink,timestamp")
+        # 여기서부터는 이미 게시된 상태. 링크 조회가 실패해도 게시 기록은 남겨야 두 번 게시하지 않습니다.
+        try:
+            info = self._get(media["id"], fields="permalink,timestamp")
+        except Exception as e:
+            print(f"게시는 됐지만 링크를 가져오지 못했습니다: {type(e).__name__}")
+            info = {"permalink": ""}
         return {"media_id": media["id"], **info}
 
     def publishing_limit(self) -> dict:

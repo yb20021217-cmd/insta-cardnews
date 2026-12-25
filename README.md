@@ -39,7 +39,7 @@
 | `src/pipeline.py` | 위 단계를 묶어 실행 |
 | `.github/workflows/draft.yml` | 초안 만들기 + 승인 요청 |
 | `.github/workflows/approve.yml` | 메일 답장(승인/수정/반려) 처리 |
-| `.github/workflows/refresh-token.yml` | 인스타 토큰 매달 연장 |
+| `.github/workflows/refresh-token.yml` | 인스타 토큰 매달 점검 |
 | `samples/sample-cards.json` | 디자인 확인용 예시 카드 (실제 전시 아님) |
 | `preview/sample-preview.jpg` | 예시 카드 저해상도 미리보기 |
 | `skills/art-cardnews-curator/SKILL.md` | 채팅에서 카드뉴스를 같은 규칙으로 만들 때 쓰는 Claude 스킬 |
@@ -78,21 +78,21 @@
 
 ## 3단계. 인스타 게시 권한(토큰) 만들기
 
-Meta 화면 구성은 자주 바뀝니다. 아래와 이름이 다르면 화면 안내를 따라 주세요.
+2026년 말 기준으로 새로 만든 앱은 **Unified login** 방식을 씁니다. 화면 이름이 다르면 화면 안내를 따라 주세요.
 
-1. https://developers.facebook.com → **내 앱 → 앱 만들기**
-2. 사용 사례에서 **Instagram API 관리(Manage messaging & content on Instagram)** 선택 → 앱 만들기
-3. 앱 대시보드 → **Instagram → API setup with Instagram business login(인스타그램 로그인을 통한 API 설정)**
-4. **Generate access tokens** 에서 **Add account** → 내 인스타 프로페셔널 계정으로 로그인 → 권한 허용
-   - 필요한 권한: `instagram_business_basic`, `instagram_business_content_publish`
-5. 만들어진 **액세스 토큰**을 복사 → 이게 `IG_ACCESS_TOKEN` (60일짜리 장기 토큰)
-6. **IG_USER_ID** 확인: 브라우저 주소창에 아래를 넣고 열면 `user_id` 가 보입니다 (토큰 자리에 방금 받은 토큰)
-   ```
-   https://graph.instagram.com/v25.0/me?fields=user_id,username&access_token=토큰
+1. https://developers.facebook.com → **내 앱 → 앱 만들기** → 이용 사례 **Instagram에서 메시지 및 콘텐츠 관리** 선택
+2. 앱 대시보드 → **이용 사례 → 맞춤 설정 → API setup with Unified login** 에서 **비즈니스 포트폴리오** 연결 (없으면 새로 만들기)
+3. **구성(configuration)** 만들기: 권한에 `instagram_basic`, `instagram_content_publish` 가 있는지, 토큰 만료가 어떻게 되어 있는지 확인
+4. **액세스 토큰 생성 → 계정 추가** 로 내 인스타 계정(**프로페셔널 + 공개 계정**만 가능)을 **Instagram Tester** 로 초대
+5. 인스타 웹에서 **설정 → 웹사이트 권한 → 앱 및 웹사이트 → 테스터 초대** 를 수락
+6. **Generate token** 으로 토큰 만들기 → 이게 `IG_ACCESS_TOKEN` (**한 번만 보이니** 바로 4단계의 Secrets 에 넣기)
+7. **IG_USER_ID** 확인: PowerShell 에서 아래를 실행하고 토큰을 붙여 넣으면 `id` 와 `username` 이 보입니다 (토큰은 화면과 기록에 남지 않음)
+   ```powershell
+   $s = Read-Host '토큰' -AsSecureString; $p = [Net.NetworkCredential]::new('', $s).Password; (Invoke-RestMethod 'https://graph.facebook.com/v27.0/me/assigned_instagram_accounts?fields=id,username' -Headers @{ Authorization = "Bearer $p" }).data; Remove-Variable s, p
    ```
 
-> 본인 계정에만 게시할 때는 보통 앱 검수(App Review) 없이 개발 모드로 쓸 수 있습니다. Meta 가 검수를 요구하는 화면이 나오면 거기서 멈추고 알려 주세요.
-> 이 방식은 페이스북 페이지 연결이 필요 없습니다.
+> 본인이 소유·관리하는 계정에만 게시할 때는 앱 검수(App Review)가 필요 없습니다(Standard Access).
+> 페이스북 페이지는 필요 없지만 비즈니스 포트폴리오는 필요합니다.
 
 ## 4단계. 비밀 값(Secrets) 넣기
 
@@ -102,9 +102,8 @@ Meta 화면 구성은 자주 바뀝니다. 아래와 이름이 다르면 화면 
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Anthropic API 키 | 필수 |
 | `GEMINI_API_KEY` | Gemini API 키 | 권장 |
-| `IG_ACCESS_TOKEN` | 3단계 5번 토큰 | 필수 |
-| `IG_USER_ID` | 3단계 6번 `user_id` | 필수 |
-| `GH_PAT` | 토큰 자동 교체용 (아래 6단계) | 선택 |
+| `IG_ACCESS_TOKEN` | 3단계 6번 토큰 | 필수 |
+| `IG_USER_ID` | 3단계 7번 `id` | 필수 |
 
 그다음 **Settings → Actions → General → Workflow permissions** 에서 **Read and write permissions** 선택 → Save.
 
@@ -113,17 +112,12 @@ Meta 화면 구성은 자주 바뀝니다. 아래와 이름이 다르면 화면 
 - `account.handle` → 내 인스타 아이디 (예: `@art.curation.kr`)
 - `categories` → 분류와 찾는 기준. 돌아가며 한 편씩 만듭니다.
 - 게시 요일·시간은 `.github/workflows/draft.yml` 의 `cron` 한 줄. 기본은 **월·목 오전 10시**(한국 시간)입니다. 주 3회로 하려면 `"0 1 * * 1,3,5"` (월·수·금).
+- `GEMINI_API_KEY` 는 결제가 연결된 프로젝트여야 구글 검색을 쓸 수 있습니다(무료 등급은 사용 불가). 없으면 Claude 가 대신 수집합니다.
 - `models.gather` 의 Gemini 모델 이름은 구글이 자주 바꿉니다. 실패하면 Claude 로 대신 수집하고 메일에 메모가 남으니, 그때 AI Studio 에서 이름을 확인해 바꿔 주세요.
 
-## 6단계. 토큰 자동 연장 (선택)
+## 6단계. 토큰 점검 (자동)
 
-인스타 토큰은 60일이면 끝납니다. `refresh-token.yml` 이 매달 1일 연장하는데, 새 토큰을 Secrets 에 다시 넣으려면 GitHub 토큰이 하나 필요합니다.
-
-1. GitHub → Settings → Developer settings → **Fine-grained tokens → Generate new token**
-2. Repository access: 이 저장소만 / Permissions: **Secrets: Read and write**
-3. 만든 토큰을 `GH_PAT` 시크릿으로 저장
-
-`GH_PAT` 이 없으면 연장 결과만 기록하고 교체는 건너뜁니다. 그 경우 50일쯤마다 3단계에서 토큰을 새로 받아 `IG_ACCESS_TOKEN` 을 바꿔 주세요.
+Unified login 토큰은 기본이 만료 없음입니다(구성에서 60일로 정할 수도 있음). `refresh-token.yml` 이 매달 1일 토큰이 아직 쓸 수 있는지 확인하고, 쓸 수 없으면 실패 알림 메일이 옵니다. 그때 3단계에서 토큰을 새로 받아 `IG_ACCESS_TOKEN` 을 바꿔 주세요.
 
 ## 7단계. 첫 실행
 
@@ -167,7 +161,7 @@ Meta 화면 구성은 자주 바뀝니다. 아래와 이름이 다르면 화면 
 
 - GitHub Actions: 공개 저장소는 무료
 - Claude (`claude-opus-5-6`): 한 편에 대략 0.1~0.2달러 정도. 웹 검색까지 Claude 가 하면 조금 더 듭니다.
-- Gemini: 무료 사용량 안에서 쓰는 경우가 많습니다 (구글 정책에 따라 다름)
+- Gemini: 구글 검색은 유료 등급에서만 되고, 매달 일정량까지 무료입니다 (구글 정책에 따라 다름)
 - 인스타 게시: 무료. API 게시는 하루(24시간) 수십 건 한도가 있어 주 2~3회면 걱정 없습니다.
 
 > Claude Opus 5.6 은 Anthropic 계정의 30일 데이터 보관 설정이 필요합니다(기본값). 거절 응답이 나올 때 다른 모델로 자동 재시도하는 설정(`fallbacks`)을 켜 두었습니다.

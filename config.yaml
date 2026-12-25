@@ -43,5 +43,5 @@ models:
   write: "claude-opus-5-6"     # 카드 문구·캡션 작성
 
 instagram:
-  api_host: "https://graph.instagram.com"   # 'Instagram 로그인' 방식 기준
-  api_version: "v25.0"
+  api_host: "https://graph.facebook.com"    # 'Unified login' 방식 기준
+  api_version: "v27.0"
