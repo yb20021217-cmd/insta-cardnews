@@ -1,0 +1,33 @@
+{
+  "_comment": "디자인 스펙 v3. 서체는 모든 장에서 Pretendard(고딕) 하나만 씁니다. 배치는 templates/slides.css 에 있습니다.",
+  "size": [1080, 1350],
+  "font_css": [
+    "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"
+  ],
+  "fonts": {
+    "title": "Pretendard",
+    "body": "Pretendard",
+    "latin": "Pretendard"
+  },
+  "colors": {
+    "cover_bg": "#141414",
+    "body_bg": "#1C1B19",
+    "text": "#FFFFFF"
+  },
+  "sizes": {
+    "margin_x": 72,
+    "margin_bottom": 84,
+    "cover_kicker": 26,
+    "cover_title_max": 74,
+    "cover_title_min": 64,
+    "slide_title": 54,
+    "body_max": 38,
+    "body_min": 34,
+    "info_label": 26,
+    "caption": 22,
+    "footer": 20
+  },
+  "image_dim": 0.55,
+  "grain_opacity": 0.05,
+  "body_background_image": null
+}

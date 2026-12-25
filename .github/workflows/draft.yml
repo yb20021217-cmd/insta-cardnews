@@ -1,0 +1,75 @@
+# 카드뉴스 초안 만들기 → 승인 요청 이슈(=알림 메일) 보내기
+name: 카드뉴스 초안 만들기
+
+on:
+  schedule:
+    - cron: "0 1 * * 1,4"   # 매주 월·목 오전 10시(한국 시간). 바꾸려면 crontab.guru 참고
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "분류 (비우면 차례대로)"
+        type: choice
+        options: ["", "artist", "exhibition", "contest"]
+        default: ""
+      topic:
+        description: "다룰 주제를 직접 정할 때만 (예: 국립현대미술관 올해의 작가상)"
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: cardnews-draft
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 카드 캡처용 크로미움 설치
+        run: python -m playwright install --with-deps --only-shell chromium
+
+      - name: 수집 → 문구 작성 → 카드 그리기
+        id: draft
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CATEGORY: ${{ inputs.category }}
+          TOPIC: ${{ inputs.topic }}
+        run: python src/pipeline.py draft --category "$CATEGORY" --topic "$TOPIC"
+
+      - name: 초안 이미지 저장 (커밋)
+        id: commit
+        env:
+          DRAFT_ID: ${{ steps.draft.outputs.draft_id }}
+        run: |
+          git config user.name "cardnews-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "drafts/$DRAFT_ID"
+          git commit -m "초안: $DRAFT_ID"
+          git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: 승인 요청 이슈 열기 (GitHub 가 메일로 알려 줌)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_ID: ${{ steps.draft.outputs.draft_id }}
+          TITLE: ${{ steps.draft.outputs.title }}
+          SHA: ${{ steps.commit.outputs.sha }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          python src/pipeline.py issue-body --id "$DRAFT_ID" --repo "$REPO" --sha "$SHA"
+          gh label create cardnews-draft --color C2A27A --description "승인 대기 카드뉴스" --force
+          gh issue create --title "[승인 요청] $TITLE" \
+            --body-file "drafts/$DRAFT_ID/issue.md" \
+            --label cardnews-draft --assignee "$OWNER"

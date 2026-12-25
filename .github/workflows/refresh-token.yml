@@ -1,0 +1,32 @@
+# 인스타 장기 토큰은 60일이면 끝나요. 매달 1일 자동으로 연장합니다.
+name: 인스타 토큰 연장
+
+on:
+  schedule:
+    - cron: "0 0 1 * *"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 토큰 연장
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          REPO: ${{ github.repository }}
+        run: |
+          resp=$(curl -fsS -G "https://graph.instagram.com/refresh_access_token" \
+            --data-urlencode "grant_type=ig_refresh_token" \
+            --data-urlencode "access_token=$IG_ACCESS_TOKEN")
+          new=$(printf '%s' "$resp" | jq -r '.access_token')
+          days=$(printf '%s' "$resp" | jq -r '.expires_in / 86400 | floor')
+          echo "::add-mask::$new"
+          if [ -z "$new" ] || [ "$new" = "null" ]; then echo "연장 실패"; exit 1; fi
+          echo "새 토큰 유효 기간: 약 ${days}일"
+          if [ -n "$GH_PAT" ]; then
+            GH_TOKEN="$GH_PAT" gh secret set IG_ACCESS_TOKEN --repo "$REPO" --body "$new"
+            echo "IG_ACCESS_TOKEN 시크릿을 새 토큰으로 바꿨어요."
+          else
+            echo "GH_PAT 시크릿이 없어 자동 교체는 건너뜀 (가이드 7단계 참고)."
+          fi

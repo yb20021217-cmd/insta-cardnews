@@ -1,0 +1,4 @@
+fonts/*
+!fonts/README.md
+__pycache__/
+.env

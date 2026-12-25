@@ -1,0 +1,190 @@
+# 인스타 카드뉴스 자동화 — 설정 가이드
+
+예술 소식(신진 작가 · 새 전시 · 공모전) 카드뉴스를 **자동으로 만들고 → 메일로 승인받고 → 승인하면 인스타에 게시**하는 워크플로우입니다.
+모두 GitHub Actions 위에서 돌아가서 컴퓨터를 켜 둘 필요가 없습니다.
+
+```
+[월·목 오전 10시 자동 실행]  또는  [Actions에서 직접 실행]
+        │
+        ▼
+1. 정보 수집 ── Gemini + 구글 검색 (실패하면 Claude 웹 검색)
+        │       공식 출처의 사실·날짜·링크만 모음
+        ▼
+2. 문구 작성 ── Claude: 큐레이터 톤, 5~8장 구성 + 캡션 + 해시태그
+        ▼
+3. 카드 그리기 ── cards.json → HTML 한 파일 → 헤드리스 크로미움으로 1080×1350 JPEG 캡처
+        ▼
+4. 승인 요청 ── GitHub 이슈가 열리고, GitHub 이 내 메일로 미리보기·캡션·출처를 보냄
+        │
+        ├─ 메일에 "승인" 답장  → 5. 인스타 캐러셀 게시 → 게시 링크를 다시 메일로
+        ├─ "수정: 고칠 내용"   → 반영해 다시 만들고 새 미리보기 메일
+        └─ "반려"              → 게시 없이 닫기
+```
+
+> 승인 답장이 오기 전에는 절대 게시되지 않습니다. 저장소 주인(본인) 계정의 답장만 받습니다.
+
+---
+
+## 폴더 구성
+
+| 경로 | 내용 |
+|---|---|
+| `config.yaml` | 계정 아이디, 분류(작가/전시/공모전), 톤, 장 수, 모델 이름 |
+| `theme.json` | 카드 디자인 값 (색·서체·글자 크기·배경 이미지) |
+| `templates/slides.css` | 카드 배치 (여백·그라데이션·구분선) |
+| `src/gather.py` | 1단계 정보 수집 |
+| `src/write.py` | 2단계 문구 작성 |
+| `src/render.py` | 3단계 카드 그리기 (HTML 만들기 + 캡처) |
+| `src/publish.py` | 5단계 인스타 게시 |
+| `src/pipeline.py` | 위 단계를 묶어 실행 |
+| `.github/workflows/draft.yml` | 초안 만들기 + 승인 요청 |
+| `.github/workflows/approve.yml` | 메일 답장(승인/수정/반려) 처리 |
+| `.github/workflows/refresh-token.yml` | 인스타 토큰 매달 연장 |
+| `samples/sample-cards.json` | 디자인 확인용 예시 카드 (실제 전시 아님) |
+| `preview/sample-preview.jpg` | 예시 카드 저해상도 미리보기 |
+| `skills/art-cardnews-curator/SKILL.md` | 채팅에서 카드뉴스를 같은 규칙으로 만들 때 쓰는 Claude 스킬 |
+
+---
+
+## 준비물
+
+1. **GitHub 계정**
+2. **인스타그램 프로페셔널 계정** (비즈니스 또는 크리에이터) — 앱 설정 > 계정 유형에서 전환
+3. **Meta 개발자 계정** — https://developers.facebook.com
+4. **Anthropic API 키** — https://platform.claude.com 의 API Keys
+5. **Gemini API 키** (선택, 권장) — https://aistudio.google.com 의 Get API key
+   없으면 Claude 웹 검색으로 정보를 모읍니다.
+
+---
+
+## 1단계. GitHub 저장소 만들기
+
+1. GitHub 에서 **New repository** → 이름 예: `insta-cardnews` → **Public** 으로 만들기
+2. 이 폴더의 파일을 모두 올리기 (`.github` 폴더 포함)
+   - 웹에서: 저장소 첫 화면 **Add file → Upload files** 로 폴더째 끌어다 놓기
+   - 또는 터미널: `git init && git add . && git commit -m init && git remote add origin <주소> && git push -u origin main`
+
+> **왜 공개(Public) 저장소인가요?**
+> 인스타그램은 이미지를 "누구나 열 수 있는 주소"에서 직접 내려받아 게시합니다. 공개 저장소의 이미지 주소(raw.githubusercontent.com)를 그대로 쓰기 때문에 공개여야 합니다. API 키·토큰은 Secrets 에 들어가서 공개되지 않지만, **초안 카드 이미지와 문구는 승인 전에도 저장소에서 보입니다.**
+> 초안까지 숨기고 싶으면 나중에 이미지 저장소를 Cloudinary 같은 곳으로 바꾸면 됩니다.
+
+## 2단계. 승인 메일 받도록 GitHub 알림 켜기
+
+1. GitHub 오른쪽 위 프로필 → **Settings → Notifications**
+2. **Participating, @mentions and custom** 에서 **Email** 체크
+3. 저장소 첫 화면 오른쪽 위 **Watch → All Activity** (또는 Participating)
+
+이렇게 하면 초안이 만들어질 때마다 미리보기가 담긴 메일이 옵니다. 그 메일에 **답장**하면 GitHub 이 이슈 댓글로 올려 주고, 워크플로우가 그 첫 줄을 읽습니다.
+
+## 3단계. 인스타 게시 권한(토큰) 만들기
+
+Meta 화면 구성은 자주 바뀝니다. 아래와 이름이 다르면 화면 안내를 따라 주세요.
+
+1. https://developers.facebook.com → **내 앱 → 앱 만들기**
+2. 사용 사례에서 **Instagram API 관리(Manage messaging & content on Instagram)** 선택 → 앱 만들기
+3. 앱 대시보드 → **Instagram → API setup with Instagram business login(인스타그램 로그인을 통한 API 설정)**
+4. **Generate access tokens** 에서 **Add account** → 내 인스타 프로페셔널 계정으로 로그인 → 권한 허용
+   - 필요한 권한: `instagram_business_basic`, `instagram_business_content_publish`
+5. 만들어진 **액세스 토큰**을 복사 → 이게 `IG_ACCESS_TOKEN` (60일짜리 장기 토큰)
+6. **IG_USER_ID** 확인: 브라우저 주소창에 아래를 넣고 열면 `user_id` 가 보입니다 (토큰 자리에 방금 받은 토큰)
+   ```
+   https://graph.instagram.com/v25.0/me?fields=user_id,username&access_token=토큰
+   ```
+
+> 본인 계정에만 게시할 때는 보통 앱 검수(App Review) 없이 개발 모드로 쓸 수 있습니다. Meta 가 검수를 요구하는 화면이 나오면 거기서 멈추고 알려 주세요.
+> 이 방식은 페이스북 페이지 연결이 필요 없습니다.
+
+## 4단계. 비밀 값(Secrets) 넣기
+
+저장소 → **Settings → Secrets and variables → Actions → New repository secret**
+
+| 이름 | 값 | 필수 |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Anthropic API 키 | 필수 |
+| `GEMINI_API_KEY` | Gemini API 키 | 권장 |
+| `IG_ACCESS_TOKEN` | 3단계 5번 토큰 | 필수 |
+| `IG_USER_ID` | 3단계 6번 `user_id` | 필수 |
+| `GH_PAT` | 토큰 자동 교체용 (아래 6단계) | 선택 |
+
+그다음 **Settings → Actions → General → Workflow permissions** 에서 **Read and write permissions** 선택 → Save.
+
+## 5단계. 설정 고치기 (`config.yaml`)
+
+- `account.handle` → 내 인스타 아이디 (예: `@art.curation.kr`)
+- `categories` → 분류와 찾는 기준. 돌아가며 한 편씩 만듭니다.
+- 게시 요일·시간은 `.github/workflows/draft.yml` 의 `cron` 한 줄. 기본은 **월·목 오전 10시**(한국 시간)입니다. 주 3회로 하려면 `"0 1 * * 1,3,5"` (월·수·금).
+- `models.gather` 의 Gemini 모델 이름은 구글이 자주 바꿉니다. 실패하면 Claude 로 대신 수집하고 메일에 메모가 남으니, 그때 AI Studio 에서 이름을 확인해 바꿔 주세요.
+
+## 6단계. 토큰 자동 연장 (선택)
+
+인스타 토큰은 60일이면 끝납니다. `refresh-token.yml` 이 매달 1일 연장하는데, 새 토큰을 Secrets 에 다시 넣으려면 GitHub 토큰이 하나 필요합니다.
+
+1. GitHub → Settings → Developer settings → **Fine-grained tokens → Generate new token**
+2. Repository access: 이 저장소만 / Permissions: **Secrets: Read and write**
+3. 만든 토큰을 `GH_PAT` 시크릿으로 저장
+
+`GH_PAT` 이 없으면 연장 결과만 기록하고 교체는 건너뜁니다. 그 경우 50일쯤마다 3단계에서 토큰을 새로 받아 `IG_ACCESS_TOKEN` 을 바꿔 주세요.
+
+## 7단계. 첫 실행
+
+1. 저장소 → **Actions** → **카드뉴스 초안 만들기** → **Run workflow**
+   - 분류를 고르거나, 주제를 직접 적을 수 있습니다 (비우면 차례대로)
+2. 몇 분 뒤 메일이 옵니다: 카드 미리보기 · 캡션 · "게시 전에 확인해 주세요" 목록 · 출처 링크
+3. 처음에는 **`수정: 표지 제목을 더 짧게`** 처럼 수정이나 **`반려`** 로 흐름을 먼저 확인해 보세요.
+4. **`승인`** 이라고 답하면 실제로 공개 게시됩니다. 게시가 끝나면 게시 링크가 담긴 메일이 옵니다.
+
+답장 규칙은 첫 줄만 봅니다.
+- `승인` / `승인합니다` / `approve` → 게시 (첫 줄이 딱 이 말일 때만. "승인 안 함"은 게시하지 않음)
+- `수정: ...` → 다시 만들기. 둘째 줄부터 써도 함께 반영 (인용된 원래 메일 줄은 무시)
+- `반려` → 닫기
+
+---
+
+## 디자인 바꾸기
+
+지금 템플릿 구성 (디자인 스펙 v3):
+- **표지**: 사진을 전면에 깔고 하단 45%만 어둡게. 하단 왼쪽에 부제 한 줄 + 두 줄 이내 제목(질문형 또는 인용구)
+- **본문**: 짙은 단색 배경(사진이 있으면 전면에 깔고 어둡게). 위에 제목, 아래에 3~4줄. 하단에 얇은 선 + 장 번호 + 계정 아이디
+- **마지막 장**: 한 줄 정리 + 얇은 선 아래 할 일 한 가지(저장·방문·지원 마감일) + 출처
+- 사진이 없으면 표지도 짙은 단색이 되고, 승인 메일의 "게시 전에 확인해 주세요"에 표시됩니다.
+- 글자가 넘치면 스펙 범위 안에서 크기를 줄입니다(표지 74→64px, 본문 38→34px). 그래도 넘치면 승인 메일에 표시됩니다.
+
+**사진 넣기**: 사용 허락받은 사진을 GitHub 저장소의 `drafts/<초안 이름>/` 폴더에 올리고(예: `cover.jpg`), 승인 메일에
+`수정: 표지 사진은 cover.jpg 로` 처럼 답장하면 그 사진으로 다시 만듭니다.
+
+- 색·글자 크기: `theme.json` 의 `colors`, `sizes`
+- 서체: `theme.json` 의 `font_css`(웹폰트 주소)와 `fonts`(제목 title · 본문 body · 장 번호 latin)를 함께 바꾸면 모든 장에 똑같이 적용됩니다. 서체를 내려받지 못하면 다른 글꼴로 찍지 않고 멈춥니다.
+- 미리캔버스·일러스트레이터에서 만든 배경을 쓰려면: 1080×1350 JPG 로 내보내 `assets/bg.jpg` 에 두고 `theme.json` 의 `"body_background_image": "assets/bg.jpg"` 로 바꾸기 (본문 장에 깔리고, 글자는 코드가 위에 얹습니다)
+- 내 컴퓨터에서 미리보기만 보기:
+  ```
+  pip install -r requirements.txt
+  python -m playwright install chromium
+  python src/render.py samples/sample-cards.json --preview
+  ```
+  `samples/preview.jpg` 에 작은 미리보기가 생깁니다. `--preview` 를 빼면 `cards.html`(브라우저에서 바로 열리는 한 파일)과 게시용 JPEG 까지 만듭니다.
+
+## 비용 (대략)
+
+- GitHub Actions: 공개 저장소는 무료
+- Claude (`claude-opus-5-6`): 한 편에 대략 0.1~0.2달러 정도. 웹 검색까지 Claude 가 하면 조금 더 듭니다.
+- Gemini: 무료 사용량 안에서 쓰는 경우가 많습니다 (구글 정책에 따라 다름)
+- 인스타 게시: 무료. API 게시는 하루(24시간) 수십 건 한도가 있어 주 2~3회면 걱정 없습니다.
+
+> Claude Opus 5.6 은 Anthropic 계정의 30일 데이터 보관 설정이 필요합니다(기본값). 거절 응답이 나올 때 다른 모델로 자동 재시도하는 설정(`fallbacks`)을 켜 두었습니다.
+
+## 지켜야 할 것
+
+- **작품 이미지**: 기본 템플릿은 글자 카드입니다. 작가·기관 이미지를 넣으려면 사용 허락을 받은 것만 쓰고 출처를 적어 주세요.
+- **사실 확인**: 메일의 "게시 전에 확인해 주세요" 목록과 출처 링크를 보고 날짜·금액을 한 번 확인한 뒤 승인해 주세요. AI 수집은 틀릴 수 있습니다.
+- **두 번 게시 방지**: 이미 게시한 초안은 다시 승인해도 게시하지 않습니다.
+
+## 문제 해결
+
+| 증상 | 원인과 해결 |
+|---|---|
+| 메일이 안 옴 | 2단계 알림 설정 확인. 이슈 탭에 승인 요청이 열렸는지 확인 |
+| 답장했는데 반응 없음 | 저장소 주인 계정으로 답장했는지, 첫 줄이 `승인`/`수정:`/`반려` 인지 확인. Actions 탭에서 "카드뉴스 승인 처리" 실행 기록 확인 |
+| 게시 실패: 이미지를 가져오지 못함 | 저장소가 비공개(Private)면 인스타가 이미지를 못 받습니다 → Public 으로 |
+| 게시 실패: 토큰 오류 (190) | 토큰 만료 → 3단계에서 새 토큰 → `IG_ACCESS_TOKEN` 교체 |
+| 수집 메모에 "Gemini 실패" | 모델 이름 변경 또는 무료 한도 초과 → `config.yaml` 의 `models.gather` 확인 |
+| 문구 작성 실패 | Actions 에서 다시 실행. 계속되면 `ANTHROPIC_API_KEY` 와 크레딧 확인 |

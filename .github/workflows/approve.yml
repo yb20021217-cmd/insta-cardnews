@@ -1,0 +1,144 @@
+# 승인 메일(이슈)에 답장하면 실행: 승인 → 게시 / 수정: … → 다시 만들기 / 반려 → 닫기
+name: 카드뉴스 승인 처리
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: cardnews-issue-${{ github.event.issue.number }}
+
+jobs:
+  handle:
+    # 저장소 주인이 단 댓글(메일 답장 포함)만 받습니다.
+    if: >-
+      github.event.issue.pull_request == null &&
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'cardnews-draft') &&
+      github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: 답장 읽기
+        id: cmd
+        env:
+          COMMENT: ${{ github.event.comment.body }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          first=$(printf '%s\n' "$COMMENT" | sed '/^[[:space:]]*$/d' | head -n1 | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+          id=$(printf '%s' "$ISSUE_BODY" | grep -oE 'draft-id: [0-9A-Za-z_-]+' | head -n1 | cut -d' ' -f2)
+          action=none
+          lower=$(printf '%s' "$first" | tr '[:upper:]' '[:lower:]')
+          # '승인'은 첫 줄이 딱 승인일 때만 (예: '승인 안 함' 은 게시하지 않음)
+          if [[ "$lower" =~ ^(승인|승인합니다|approve)[[:space:]]*[.!]?$ ]]; then action=publish
+          elif [[ "$lower" =~ ^(수정|revise) ]]; then action=revise
+          elif [[ "$lower" =~ ^(반려|reject) ]]; then action=reject
+          fi
+          feedback=$(printf '%s' "$first" | sed -E 's/^(수정|revise)[[:space:]]*[:：]?[[:space:]]*//')
+          {
+            echo "action=$action"
+            echo "id=$id"
+            echo "feedback<<__FB__"
+            # 첫 줄 + 이어지는 줄까지 피드백으로 (인용된 원문 메일 줄은 제외)
+            printf '%s\n' "$feedback"
+            printf '%s\n' "$COMMENT" | sed '/^[[:space:]]*$/d' | tail -n +2 | grep -v '^>' | grep -vE '^On .* wrote:$' || true
+            echo "__FB__"
+          } >> "$GITHUB_OUTPUT"
+          echo "action=$action id=$id"
+
+      - if: steps.cmd.outputs.action != 'none'
+        uses: actions/checkout@v4
+
+      - if: steps.cmd.outputs.action == 'publish' || steps.cmd.outputs.action == 'revise'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - if: steps.cmd.outputs.action == 'publish' || steps.cmd.outputs.action == 'revise'
+        run: pip install -r requirements.txt
+
+      - name: 카드 캡처용 크로미움 설치
+        if: steps.cmd.outputs.action == 'revise'
+        run: python -m playwright install --with-deps --only-shell chromium
+
+      - name: git 설정
+        if: steps.cmd.outputs.action != 'none'
+        run: |
+          git config user.name "cardnews-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # ── 승인: 인스타 게시 ──────────────────────────────
+      - name: 인스타그램에 게시
+        if: steps.cmd.outputs.action == 'publish'
+        id: pub
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          DRAFT_ID: ${{ steps.cmd.outputs.id }}
+          REPO: ${{ github.repository }}
+        run: python src/pipeline.py publish --id "$DRAFT_ID" --repo "$REPO" --sha "$(git rev-parse HEAD)"
+
+      - name: 게시 기록 저장 · 이슈 닫기
+        if: steps.cmd.outputs.action == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_ID: ${{ steps.cmd.outputs.id }}
+          LINK: ${{ steps.pub.outputs.permalink }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          git add data "drafts/$DRAFT_ID/meta.json"
+          git commit -m "게시: $DRAFT_ID" && git push
+          gh label create published --color 3F5A4C --force
+          gh issue comment "$NUM" --body "게시했어요: $LINK"
+          gh issue edit "$NUM" --remove-label cardnews-draft --add-label published
+          gh issue close "$NUM"
+
+      - name: 게시 실패 알림
+        if: failure() && steps.cmd.outputs.action == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue comment "$NUM" --body "게시하지 못했어요. 실행 기록에서 이유를 확인해 주세요: $RUN"
+
+      # ── 수정: 다시 만들어 새 미리보기 보내기 ───────────────
+      - name: 수정 반영해 다시 만들기
+        if: steps.cmd.outputs.action == 'revise'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DRAFT_ID: ${{ steps.cmd.outputs.id }}
+          FEEDBACK: ${{ steps.cmd.outputs.feedback }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          python src/pipeline.py revise --id "$DRAFT_ID" --feedback "$FEEDBACK"
+          git add "drafts/$DRAFT_ID"
+          git commit -m "수정: $DRAFT_ID" && git push
+          python src/pipeline.py issue-body --id "$DRAFT_ID" --repo "$REPO" --sha "$(git rev-parse HEAD)"
+          gh issue edit "$NUM" --body-file "drafts/$DRAFT_ID/issue.md"
+          gh issue comment "$NUM" --body-file "drafts/$DRAFT_ID/issue.md"
+
+      # ── 반려: 닫기 ────────────────────────────────────
+      - name: 반려 처리
+        if: steps.cmd.outputs.action == 'reject'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_ID: ${{ steps.cmd.outputs.id }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path("drafts") / os.environ["DRAFT_ID"] / "meta.json"
+          m = json.loads(p.read_text(encoding="utf-8")); m["status"] = "rejected"
+          p.write_text(json.dumps(m, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+          git add "drafts/$DRAFT_ID/meta.json"
+          git commit -m "반려: $DRAFT_ID" && git push
+          gh issue comment "$NUM" --body "반려로 닫았어요. 게시하지 않았습니다."
+          gh issue close "$NUM" --reason "not planned"
