@@ -38,9 +38,9 @@ h2 { font-family: var(--f-title), sans-serif; font-size: var(--slide-title); lin
 /* info 장: 박스 없이 얇은 선으로만 구분 */
 .facts { margin-top: 34px; }
 .facts > div { display: grid; grid-template-columns: 250px 1fr; border-top: 1px solid rgba(255,255,255,0.28); padding: 20px 0; }
-.facts dt { font-size: var(--info-label); line-height: 1.5; font-weight: 500; opacity: 0.7; }
+.facts dt { font-size: var(--info-label); line-height: 1.5; font-weight: 500; opacity: 0.85; }
 .facts dd { font-size: var(--body); line-height: 1.35; letter-spacing: -0.015em; }
-.facts dd span { display: block; font-size: calc(var(--body-en) - 2px); line-height: 1.4; letter-spacing: 0; margin-top: 4px; opacity: 0.75; }
+.facts dd span { display: block; font-size: calc(var(--body-en) - 2px); line-height: 1.4; letter-spacing: 0; margin-top: 4px; opacity: 0.85; }
 
 .foot {
   position: absolute; left: var(--mx); right: var(--mx); bottom: 62px;

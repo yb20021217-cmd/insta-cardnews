@@ -27,7 +27,8 @@
       "body": "안토니 곰리와 안도 타다오의 협업 공간입니다.\n원형 천창이 있는 돔 안에\n철제 인체 조각 7점이 놓여 있습니다.",
       "body_en": "A joint work by Antony Gormley and Tadao Ando,\nopened on 20 June 2025. Seven iron body forms\nstand in a dome with a round skylight.",
       "image": "photo-3.jpg",
-      "photo_credit": "사진 Photo: lazy fri13th, Flickr / CC BY 2.0"
+      "photo_credit": "사진 Photo: lazy fri13th, Flickr / CC BY 2.0",
+      "image_caption": "뮤지엄 산 실내 (GROUND 아님) Not GROUND"
     },
     {
       "type": "text",
@@ -52,20 +53,20 @@
         {
           "label": "시간",
           "label_en": "Hours",
-          "value": "통상 10:00~18:00, 월요일 휴관",
-          "value_en": "Usually 10:00–18:00, closed Mondays"
+          "value": "1~3월 10:00~17:00, 월요일 휴관",
+          "value_en": "10:00–17:00 in Jan–Mar 2027, closed Mondays"
         },
         {
           "label": "요금",
           "label_en": "Admission",
-          "value": "기본권 대인 23,000원 (변경 공지 있음)",
-          "value_en": "Basic, adult KRW 23,000 (change notice posted)"
+          "value": "기본권 대인 23,000원",
+          "value_en": "Basic ticket, adult KRW 23,000"
         },
         {
           "label": "특별관",
           "label_en": "Special halls",
-          "value": "터렐권·명상권 대인 각 39,000원",
-          "value_en": "Turrell or Meditation ticket, adult KRW 39,000"
+          "value": "터렐·명상 패스권 대인 각 39,000원",
+          "value_en": "With Turrell or Meditation Hall, adult KRW 39,000"
         }
       ],
       "image": "photo-5.jpg",
@@ -73,10 +74,10 @@
     },
     {
       "type": "closing",
-      "title": "저장해 두고\n겨울 운영 공지를 확인하세요",
-      "title_en": "Save this and check\nthe winter notices",
-      "body": "동절기 시간과 요금 변경 공지가 올라와 있습니다.\n워터가든은 12월부터 3월까지 물을 비웁니다.",
-      "body_en": "Notices on winter hours and ticket prices are posted.\nThe Water Garden is drained December to March.",
+      "title": "저장해 두고\n겨울 산책 때 꺼내 보세요",
+      "title_en": "Save this\nfor a winter visit",
+      "body": "2027년 1~3월에는 오후 5시에 닫습니다.\n발권은 오후 4시에 마감합니다.\n워터가든은 12월부터 3월까지 물을 비웁니다.",
+      "body_en": "From January to March 2027 it closes at 17:00,\nwith last tickets at 16:00.\nThe Water Garden is drained December to March.",
       "sources": [
         "뮤지엄 산 공식 홈페이지",
         "원주시 원주관광",
@@ -90,7 +91,7 @@
       "photo_credit": "사진 Photo: lazy fri13th, Flickr / CC BY 2.0"
     }
   ],
-  "caption": "안도 타다오가 설계한 원주 산자락의 미술관, 뮤지엄 산\n\n뮤지엄 산은 2013년 5월 강원특별자치도 원주에 문을 연 전원형 미술관입니다. 웰컴 센터에서 플라워가든, 워터가든, 본관, 명상관, 스톤가든을 지나 제임스 터렐관까지 걸으며 건축과 자연을 함께 봅니다. 2025년 6월에는 안토니 곰리와 안도 타다오의 협업 공간 GROUND가 더해졌습니다. 겨울철 운영 시간과 전시 교체 기간 입장료에 관한 공지가 올라와 있으니, 방문 전 공식 홈페이지를 확인하시기 바랍니다.\n장소: 강원특별자치도 원주시 오크밸리 2길 260 | 통상 10:00~18:00, 월요일 휴관 | 기본권 대인 23,000원 (변동 가능) | 문의 033-730-9000 | museumsan.org\n\nMuseum SAN, designed by Tadao Ando, opened in the mountains of Wonju in May 2013. A walk through its gardens links the main building, the Meditation Hall and the James Turrell Hall, and GROUND, a joint work by Antony Gormley and Ando, was added in June 2025. Winter hours and ticket prices may differ, so please check the official website before visiting.\n260 Oak Valley 2-gil, Wonju, Gangwon | Usually 10:00–18:00, closed Mondays | Basic ticket, adult KRW 23,000 (subject to change) | +82-33-730-9000 | museumsan.org",
+  "caption": "안도 타다오가 설계한 원주 산자락의 미술관, 뮤지엄 산\n\n뮤지엄 산은 2013년 5월 강원특별자치도 원주에 문을 연 전원형 미술관입니다. 웰컴 센터에서 플라워가든, 워터가든, 본관, 명상관, 스톤가든을 지나 제임스 터렐관까지 걸으며 건축과 자연을 함께 봅니다. 2025년 6월에는 안토니 곰리와 안도 타다오의 협업 공간 GROUND가 더해졌습니다. 2027년 1월 1일부터 3월 31일까지는 오후 5시까지 단축 운영하며, 발권은 오후 4시에 마감합니다.\n장소: 강원특별자치도 원주시 오크밸리 2길 260 | 1~3월 10:00~17:00, 그 외 10:00~18:00, 월요일 휴관 | 기본권 대인 23,000원 | 문의 033-730-9000 | museumsan.org\n\nMuseum SAN, designed by Tadao Ando, opened in the mountains of Wonju in May 2013. A walk through its gardens links the main building, the Meditation Hall and the James Turrell Hall, and GROUND, a joint work by Antony Gormley and Ando, was added in June 2025. From 1 January to 31 March 2027 it closes at 17:00, with last tickets at 16:00.\n260 Oak Valley 2-gil, Wonju, Gangwon | 10:00–17:00 in January–March, otherwise 10:00–18:00, closed Mondays | Basic ticket, adult KRW 23,000 | +82-33-730-9000 | museumsan.org",
   "hashtags": [
     "#뮤지엄산",
     "#안도타다오",
@@ -111,6 +112,10 @@
     {
       "title": "뮤지엄산 Museum SAN - Visitor Information",
       "url": "https://www.museumsan.org/guide/visitor"
+    },
+    {
+      "title": "뮤지엄 SAN 동절기 단축 운영 안내 (2026-12-22)",
+      "url": "https://www.museumsan.org/guide/visitor?tab=news&id=2882"
     },
     {
       "title": "원주시 원주관광 - 뮤지엄산",
@@ -138,8 +143,7 @@
     }
   ],
   "check_points": [
-    "2026-12-22자 동절기 운영시간 공지 본문 미확인. 카드의 10:00~18:00은 통상 시간이며, 2026년 1~2월에는 10:00~17:00(매표 마감 16:00)로 단축한 전례가 있어 게시 전 확인 필요",
-    "2026-12-04자 전시 교체 기간 입장료 변경 공지 본문 미확인. 기본권 23,000원과 특별관 요금 39,000원의 현재 적용 여부 확인 필요",
+    "뮤지엄 산은 사전 협의 없는 상업 촬영을 금지합니다. 이미 공개된 CC BY 사진을 다시 쓰는 경우는 공지에 없으니, 게시 전에 미술관(033-730-9013)에 확인하시길 권합니다",
     "이배 개인전은 예정 종료일(2026.12.06.)이 지나 카드에서 제외함. 현재 미술관 전시실 관람 가능 여부와 다음 기획전 일정 확인 필요",
     "연말연시와 공휴일(월요일이 공휴일인 경우 포함) 개관 여부 확인 필요",
     "특별관별 현재 회차와 예약 잔여 여부 미확인",
