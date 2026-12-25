@@ -65,9 +65,10 @@ def _pick_with_photos(cfg, cat, topic, switch):
         gathered = gather(cfg, cat, topic, places, skip)
         pick = gathered.get("pick") or {}
         if pick.get("name"):
-            pick["venue"] = venues.complete(pick.get("venue"))
-            extra, notes = venues.find(pick["venue"])  # 장소 사진 후보
-            found = photos.collect((gathered.pop("images", None) or []) + extra, d,  # 조건과 내용을 확인한 사진만 저장
+            place = venues.complete(pick.get("venue"))
+            pick["venue"] = {k: v for k, v in (place or {}).items() if k in ("ko", "en")}
+            extra, notes = venues.find(place)  # 장소 사진 후보
+            found = photos.collect(extra + (gathered.pop("images", None) or []), d,  # 조건과 내용을 확인한 사진만 저장
                                    lambda items: venues.look(items, cfg, pick["name"], pick.get("place", "")))
             found["notes"] = notes
             if len(found["used"]) >= (1 if topic else NEED_PHOTOS):

@@ -200,6 +200,11 @@ def collect(candidates: list[dict], out_dir: Path, look) -> dict:
             else:
                 hold(c, why)
 
+    # 미리 직접 보고 골라 둔 사진(data/venues.json)은 순서대로 쓰고, 처음 보는 사진만 Claude 가 봅니다
+    chosen = [r for r in ready if r["c"].get("reviewed")]
+    ready = [r for r in ready if not r["c"].get("reviewed")]
+    if len(chosen) >= MAX_PHOTOS - 2:
+        ready = []
     try:
         seen_by = look([(r["c"].get("shows", ""), r["im"]) for r in ready]) if ready else {}
     except Exception as e:
@@ -208,6 +213,7 @@ def collect(candidates: list[dict], out_dir: Path, look) -> dict:
     good = []
     for n, r in enumerate(ready, start=1):
         v = seen_by.get(n)
+        print("사진 심사:", r["c"].get("shows", ""), "->", v and (v.subject, v.fits_place, v.outdated, v.repeat, v.quality, v.shows))
         if v is None:
             hold(r["c"], "사진 내용을 확인하지 못함")
         elif v.subject not in SAFE_SUBJECTS:
@@ -220,13 +226,14 @@ def collect(candidates: list[dict], out_dir: Path, look) -> dict:
             good.append((r, v))
     # 표지에는 많이 키우지 않아도 되는 선명한 사진을 먼저
     good.sort(key=lambda x: (x[0]["scale"] > 1.4, -x[1].quality, x[0]["scale"]))
+    picked = [(r, r["c"]["subject"], r["c"].get("shows", "")) for r in chosen] + [(r, v.subject, v.shows) for r, v in good]
     used = []
-    for n, (r, v) in enumerate(good[:MAX_PHOTOS], start=1):
+    for n, (r, subject, shows) in enumerate(picked[:MAX_PHOTOS], start=1):
         r["im"].thumbnail((2700, 2700))
         out_dir.mkdir(parents=True, exist_ok=True)
         r["im"].save(out_dir / f"photo-{n}.jpg", "JPEG", quality=92)
         used.append({"file": f"photo-{n}.jpg", "license": r["license"], "credit": str(r["c"].get("credit") or "").strip(),
-                     "shows": v.shows, "subject": v.subject, "scale": r["scale"], "page_url": r["c"]["page_url"],
+                     "shows": shows, "subject": subject, "scale": r["scale"], "page_url": r["c"]["page_url"],
                      "checked": now_kst().date().isoformat()})
     return {"used": used, "needs_permission": held}
 

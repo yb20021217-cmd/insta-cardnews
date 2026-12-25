@@ -165,6 +165,8 @@ def find(venue: dict | None) -> tuple[list[dict], list[str]]:
     """(사진 후보, 메모). 한 곳이 막혀도 나머지는 계속 찾습니다."""
     from photos import MAX_ENLARGE, enlarge
 
+    if (venue or {}).get("photos"):  # 미리 골라 둔 장소
+        return [dict(p, reviewed=True) for p in venue["photos"]], []
     ko, en = names_of(venue)
     found, notes = [], []
 
@@ -224,12 +226,12 @@ class Looks(BaseModel):
 
 
 LOOK_PROMPT = """인스타그램 매거진에 '{name}'({place})을 소개하면서 쓸 사진 후보 {n}장입니다. 번호마다 하나씩 판단해 주세요.
-- subject: 주로 보이는 것. 미술 작품(그림, 조각, 설치, 영상)이 알아볼 만하게 보이면 artwork, 얼굴을 알아볼 수 있는 사람이
-  있으면 person, 공연 장면이면 performance. 포스터나 현수막이 크게 보여도 artwork. 그 밖에 건물 외관은 building,
-  실내는 interior, 주변 풍경은 landscape, 셋 다 아니면 other. 애매하면 엄격한 쪽을 고르세요.
+- subject: 사진의 주인공. 미술 작품(그림, 조각, 설치, 영상)이나 포스터가 주인공이거나 화면의 4분의 1을 넘으면 artwork,
+  얼굴을 알아볼 만큼 가까운 사람이 있으면 person, 공연 장면이면 performance. 건물 외관은 building, 실내는 interior,
+  주변 풍경은 landscape, 셋 다 아니면 other. 외벽에 작게 걸린 현수막이나 멀리 지나가는 사람은 building 으로 보세요.
 - fits_place: 제목과 화면에 다른 도시, 다른 건물이라는 단서가 있으면 false.
 - outdated: 흑백 옛 사진이거나 지금 모습으로 소개하기 어려우면 true.
-- repeat: 앞 번호 사진과 거의 같은 장면이면 true.
+- repeat: 앞 번호 사진과 찍은 자리와 구도까지 거의 같으면 true. 같은 건물이라도 각도나 거리가 다르면 false.
 - quality: 세로 화면을 꽉 채우고 아래쪽에 글자를 얹었을 때 어울리는 정도 (1~5). 흔들림, 워터마크, 복잡한 화면, 주차장이나
   차량이 크게 보이는 사진은 2 이하.
 - shows: 무엇이 보이는지 한국어 한 줄. 보이는 것만 쓰세요.

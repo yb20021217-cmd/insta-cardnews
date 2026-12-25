@@ -21,7 +21,13 @@
   {"ko": ["세종문화회관"], "en": ["Sejong Center for the Performing Arts", "Sejong Center"], "for": ["exhibition", "artist", "performance", "space", "contest"]},
   {"ko": ["국립극장"], "en": ["National Theater of Korea"], "for": ["performance", "space", "contest"]},
   {"ko": ["명동예술극장"], "en": ["Myeongdong Theater"], "for": ["performance", "space"]},
-  {"ko": ["뮤지엄 산"], "en": ["Museum SAN"], "for": ["exhibition", "space"]},
+  {"ko": ["뮤지엄 산"], "en": ["Museum SAN"], "for": ["exhibition", "space"], "photos": [
+    {"shows": "뮤지엄 산 실내", "license": "CC-BY", "page_url": "https://www.flickr.com/photos/73479994@N00/52929742184", "image_url": "https://live.staticflickr.com/65535/52929742184_f772d0a869_b.jpg", "credit": "lazy fri13th, Flickr", "subject": "interior"},
+    {"shows": "뮤지엄 산 스톤가든", "license": "CC-BY", "page_url": "https://www.flickr.com/photos/73479994@N00/52929975795", "image_url": "https://live.staticflickr.com/65535/52929975795_7b351393fc_b.jpg", "credit": "lazy fri13th, Flickr", "subject": "landscape"},
+    {"shows": "뮤지엄 산 복도", "license": "CC-BY", "page_url": "https://www.flickr.com/photos/73479994@N00/52929003357", "image_url": "https://live.staticflickr.com/65535/52929003357_e0ef05fe22_b.jpg", "credit": "lazy fri13th, Flickr", "subject": "interior"},
+    {"shows": "뮤지엄 산 스톤가든", "license": "CC-BY", "page_url": "https://www.flickr.com/photos/73479994@N00/52929975715", "image_url": "https://live.staticflickr.com/65535/52929975715_d5e0da43aa_b.jpg", "credit": "lazy fri13th, Flickr", "subject": "landscape"},
+    {"shows": "뮤지엄 산 숲길", "license": "CC-BY", "page_url": "https://www.flickr.com/photos/73479994@N00/52929003517", "image_url": "https://live.staticflickr.com/65535/52929003517_818e7a61ac_b.jpg", "credit": "lazy fri13th, Flickr", "subject": "landscape"}
+  ]},
   {"ko": ["남산골한옥마을", "남산골 한옥마을", "남산한옥마을"], "en": ["Namsangol Hanok Village"], "for": ["performance", "space"]},
   {"ko": ["창덕궁"], "en": ["Changdeokgung Palace"], "for": ["space", "performance"]},
   {"ko": ["경복궁"], "en": ["Gyeongbokgung Palace"], "for": ["space", "performance"]},
