@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>송수련컬렉션 기증기획전 《관조―추상》</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root { --f-title: "Pretendard"; --f-body: "Pretendard"; --f-latin: "Pretendard"; --bg: #141414; --text: #FFFFFF; --mx: 72px; --tag: 28px; --cover-title: 88px; --cover-en: 38px; --slide-title: 50px; --slide-title-en: 32px; --body: 36px; --body-en: 28px; --info-label: 26px; --caption: 22px; --footer: 24px; }
+/* 매거진 디자인 — 값(색·크기·서체)은 theme.json 에서 --변수로 들어옵니다. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #000; }
+
+.slide {
+  position: relative;
+  width: 1080px; height: 1350px;
+  margin: 0 auto; overflow: hidden;
+  background: var(--bg); color: var(--text);
+  font-family: var(--f-body), sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+/* 브라우저에서 볼 때만 장 사이를 띄움 (캡처는 .slide 만 찍음) */
+.slide + .slide { margin-top: 48px; }
+
+/* 모든 장: 사진을 꽉 채우고 아래만 어둡게 */
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bg[src^="{{"] { display: none; } /* {{IMAGE_URL}} 을 아직 안 바꿨을 때 */
+.dim { position: absolute; inset: 0; background: #000; }
+.scrim {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 62%;
+  background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.62) 42%, rgba(0,0,0,0) 100%);
+}
+
+/* 글은 모두 아래쪽 한 덩어리. 한국어를 크게, 영어를 바로 아래 작게 */
+.copy { position: absolute; left: var(--mx); right: var(--mx); bottom: 150px; }
+.tag { font-size: var(--tag); line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 22px; }
+.tag span { font-weight: 400; opacity: 0.75; margin-left: 14px; }
+h1 { font-family: var(--f-title), sans-serif; font-size: var(--cover-title); line-height: 1.2; font-weight: 800; letter-spacing: -0.04em; }
+.h1-en { font-size: var(--cover-en); line-height: 1.35; font-weight: 500; letter-spacing: -0.015em; margin-top: 24px; opacity: 0.92; }
+h2 { font-family: var(--f-title), sans-serif; font-size: var(--slide-title); line-height: 1.3; font-weight: 700; letter-spacing: -0.03em; }
+.h2-en { font-size: var(--slide-title-en); line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; margin-top: 6px; opacity: 0.85; }
+.ko { font-size: var(--body); line-height: 1.55; letter-spacing: -0.015em; margin-top: 26px; }
+.en { font-size: var(--body-en); line-height: 1.5; letter-spacing: -0.005em; margin-top: 18px; opacity: 0.8; }
+.credit { font-size: var(--caption); line-height: 1.5; opacity: 0.65; margin-top: 20px; }
+
+/* info 장: 박스 없이 얇은 선으로만 구분 */
+.facts { margin-top: 34px; }
+.facts > div { display: grid; grid-template-columns: 210px 1fr; border-top: 1px solid rgba(255,255,255,0.28); padding: 20px 0; }
+.facts dt { font-size: var(--info-label); line-height: 1.5; font-weight: 500; opacity: 0.7; }
+.facts dd { font-size: var(--body); line-height: 1.35; letter-spacing: -0.015em; }
+.facts dd span { display: block; font-size: calc(var(--body-en) - 2px); line-height: 1.4; letter-spacing: 0; margin-top: 4px; opacity: 0.75; }
+
+.foot {
+  position: absolute; left: var(--mx); right: var(--mx); bottom: 62px;
+  display: flex; justify-content: space-between;
+  font-size: var(--footer); line-height: 1.3; opacity: 0.7;
+}
+.foot .no { font-family: var(--f-latin), sans-serif; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<section class="slide cover"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><p class="tag">새 전시<span>Exhibition in Seoul</span></p><h1>한지와 먹으로 이은<br>송수련의 추상</h1><p class="h1-en">Song Su-ryeon:<br>Abstraction in Hanji and Ink</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">1 / 7</span></footer></section>
+<section class="slide text"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><h2>기증 70점에서 시작된 전시</h2><p class="h2-en">It began with a gift of 70 works</p><p class="ko">한국화가 송수련은 1945년생입니다.<br>2024년 서울시립미술관에 작품 70점을 기증했고,<br>이 기증을 바탕으로 총 18점을 선보입니다.</p><p class="en">Korean painter Song Su-ryeon was born in 1945.<br>In 2024 she gave 70 works to the Seoul Museum of Art.<br>That gift is the basis for this show of 18 works.</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">2 / 7</span></footer></section>
+<section class="slide text"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><h2>재료는 한지와 먹</h2><p class="h2-en">Working with hanji and ink</p><p class="ko">작가는 1970년대부터<br>한지와 먹을 중심으로 재료를 실험하며<br>추상 작업을 이어 왔습니다.</p><p class="en">Since the 1970s, Song has made abstract work<br>by experimenting with materials, chiefly<br>hanji (Korean paper) and ink.</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">3 / 7</span></footer></section>
+<section class="slide text"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><h2>점과 선, 다시 짠 종이</h2><p class="h2-en">Dots, lines and reworked paper</p><p class="ko">화면에는 점과 선이 되풀이됩니다.<br>종이를 다시 짜 맞춘 화면도<br>이번 전시의 주요 볼거리입니다.</p><p class="en">Dots and lines repeat across the surface.<br>Works made by piecing paper back together<br>are another focus of the exhibition.</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">4 / 7</span></footer></section>
+<section class="slide text"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><h2>네 갈래로 보는 추상</h2><p class="h2-en">Abstraction in four parts</p><p class="ko">추상의 모색, 관조의 조형,<br>시간의 축적, 비움의 흔적으로 구성됩니다.<br>작품 해설은 매일 오후 2시에 있습니다.</p><p class="en">The four parts explore the search for abstraction,<br>forms of contemplation, the layering of time<br>and traces of emptying. Daily talk at 2 pm.</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">5 / 7</span></footer></section>
+<section class="slide info"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><h2>관람 정보</h2><p class="h2-en">Visitor information</p><dl class="facts"><div><dt>기간 Dates</dt><dd>2026.12.17 – 2027.3.21<span>17 Dec 2026 – 21 Mar 2027</span></dd></div><div><dt>장소 Venue</dt><dd>서울시립미술관 서소문본관 2층<span>Seoul Museum of Art (SeMA), Seosomun Main Building, 2F</span></dd></div><div><dt>관람료 Admission</dt><dd>무료, 별도 예약 불필요<span>Free, no booking needed</span></dd></div><div><dt>작품 해설 Exhibition talk</dt><dd>매일 오후 2시<span>Daily at 2 pm</span></dd></div></dl></div><footer class="foot"><span>@gradient_lee</span><span class="no">6 / 7</span></footer></section>
+<section class="slide closing"><img class="bg" src="{{IMAGE_URL}}" alt=""><div class="scrim"></div><div class="copy"><h2>저장해 두고<br>3월 21일까지 들러 보세요</h2><p class="h2-en">Save this and visit<br>by 21 March 2027</p><p class="ko">관람 시간과 휴관일은 방문 전<br>미술관 홈페이지에서 확인하시기 바랍니다.</p><p class="en">Please check opening hours and closing days<br>on the museum website before you visit.</p><p class="credit">출처 Source: 서울문화포털 · 서울시립미술관 · 데일리아트 · 웹이코노미 · 아시아뉴스통신</p></div><footer class="foot"><span>@gradient_lee</span><span class="no">7 / 7</span></footer></section>
+</body>
+</html>
