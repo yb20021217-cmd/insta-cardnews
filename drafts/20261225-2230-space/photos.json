@@ -1,0 +1,62 @@
+{
+  "used": [
+    {
+      "file": "photo-1.jpg",
+      "license": "CC BY 2.0",
+      "credit": "lazy fri13th, Flickr",
+      "shows": "뮤지엄 산 실내",
+      "subject": "interior",
+      "scale": 1.76,
+      "page_url": "https://www.flickr.com/photos/73479994@N00/52929742184",
+      "checked": "2026-12-25"
+    },
+    {
+      "file": "photo-2.jpg",
+      "license": "CC BY 2.0",
+      "credit": "lazy fri13th, Flickr",
+      "shows": "뮤지엄 산 스톤가든",
+      "subject": "landscape",
+      "scale": 1.76,
+      "page_url": "https://www.flickr.com/photos/73479994@N00/52929975795",
+      "checked": "2026-12-25"
+    },
+    {
+      "file": "photo-3.jpg",
+      "license": "CC BY 2.0",
+      "credit": "lazy fri13th, Flickr",
+      "shows": "뮤지엄 산 복도",
+      "subject": "interior",
+      "scale": 1.76,
+      "page_url": "https://www.flickr.com/photos/73479994@N00/52929003357",
+      "checked": "2026-12-25"
+    },
+    {
+      "file": "photo-4.jpg",
+      "license": "CC BY 2.0",
+      "credit": "lazy fri13th, Flickr",
+      "shows": "뮤지엄 산 스톤가든",
+      "subject": "landscape",
+      "scale": 1.76,
+      "page_url": "https://www.flickr.com/photos/73479994@N00/52929975715",
+      "checked": "2026-12-25"
+    },
+    {
+      "file": "photo-5.jpg",
+      "license": "CC BY 2.0",
+      "credit": "lazy fri13th, Flickr",
+      "shows": "뮤지엄 산 숲길",
+      "subject": "landscape",
+      "scale": 1.76,
+      "page_url": "https://www.flickr.com/photos/73479994@N00/52929003517",
+      "checked": "2026-12-25"
+    }
+  ],
+  "needs_permission": [
+    {
+      "shows": "워터가든 위로 보이는 뮤지엄 산 본관 외관",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Museum_SAN.tif",
+      "why": "CC BY-SA: 만든 카드도 같은 조건으로 공개해야 함"
+    }
+  ],
+  "notes": []
+}
