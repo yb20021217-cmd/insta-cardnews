@@ -33,6 +33,7 @@
   },
   "image_dim": {
     "own": 0,
+    "text": 0.22,
     "reused": 0.2,
     "info": 0.35
   }

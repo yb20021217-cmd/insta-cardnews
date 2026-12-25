@@ -71,6 +71,7 @@ SYSTEM = """당신은 한국의 예술과 공간을 소개하는 인스타그램
 영어 규칙
 - 직역하지 말고 해외 독자가 바로 이해하는 짧고 자연스러운 영어로. 한국어 카드에 없는 사실을 더하지 않기.
 - 사람·기관·작품·장소의 영어 이름은 자료에 있는 공식 표기를 쓰고, 없으면 로마자로 적은 뒤 check_points 에 "영어 표기 확인"으로 남기기.
+- 사람을 가리킬 때 he, she 를 쓰지 말고 이름이나 the artist 로 쓰기. 자료에 성별이 분명히 적혀 있을 때만 예외.
 - 날짜는 "8 Jan – 28 Feb 2027" 형식, 금액은 원화 그대로 (예: "KRW 15,000").
 - 외국어 안내, 외국인 예약·지원 가능 여부는 자료로 확인된 경우에만 쓰기.
 
@@ -86,10 +87,12 @@ SYSTEM = """당신은 한국의 예술과 공간을 소개하는 인스타그램
 
 
 def write_cards(cfg: dict, category: dict, gathered: dict, feedback: str | None = None,
-                previous: dict | None = None) -> dict:
+                previous: dict | None = None, photos: int = 0) -> dict:
     c = cfg["cards"]
+    # 장마다 다른 사진을 쓰므로 장 수를 사진 수에 맞춥니다 (마지막 장은 표지 사진의 흑백)
+    max_s = min(c["max_slides"], max(c["min_slides"], photos + 1)) if photos else c["max_slides"]
     system = SYSTEM.format(
-        tone=cfg["tone"].strip(), min_s=c["min_slides"], max_s=c["max_slides"],
+        tone=cfg["tone"].strip(), min_s=c["min_slides"], max_s=max_s,
         t_max=c["title_max_chars"], b_max=c["body_max_chars"], label=category["label"],
         label_en=category["label_en"],
     )
@@ -120,5 +123,5 @@ def write_cards(cfg: dict, category: dict, gathered: dict, feedback: str | None 
         raise RuntimeError(f"카드 문구를 만들지 못했습니다 (stop_reason={resp.stop_reason}). 다시 실행해 주세요.")
     cards = resp.parsed_output.model_dump(exclude_none=True)
     # 인스타 캐러셀 최대 10장
-    cards["slides"] = cards["slides"][: min(10, c["max_slides"])]
+    cards["slides"] = cards["slides"][: min(10, c["max_slides"])]  # 넘친 장은 render 가 사진을 다시 쓰고 알려 줍니다
     return cards

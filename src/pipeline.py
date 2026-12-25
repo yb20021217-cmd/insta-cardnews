@@ -50,6 +50,7 @@ def render(draft_dir: Path, cfg: dict):
 
 def cmd_draft(a, cfg):
     import photos
+    import venues
     from gather import gather
     from write import write_cards
 
@@ -58,9 +59,13 @@ def cmd_draft(a, cfg):
     d = DRAFTS / draft_id
     gathered = gather(cfg, cat, a.topic)
     write_json(d / "gather.json", gathered)
-    found = photos.collect(gathered.pop("images", []), d)  # 조건을 확인한 사진만 저장
+    pick = gathered.get("pick") or {}
+    extra, notes = venues.find(pick.get("venue"))  # 장소 사진 후보
+    found = photos.collect((gathered.pop("images", None) or []) + extra, d,  # 조건과 내용을 확인한 사진만 저장
+                           lambda items: venues.look(items, cfg, pick.get("name", ""), pick.get("place", "")))
+    found["notes"] = notes
     write_json(d / "photos.json", found)
-    cards = write_cards(cfg, cat, gathered)
+    cards = write_cards(cfg, cat, gathered, photos=len(found["used"]))
     cards["category_key"] = cat["key"]
     photos.assign(cards, found)
     write_json(d / "cards.json", cards)
@@ -78,7 +83,8 @@ def cmd_revise(a, cfg):
     meta = read_json(d / "meta.json")
     cat = category_by_key(cfg, meta["category"])
     prev = read_json(d / "cards.json")
-    cards = write_cards(cfg, cat, read_json(d / "gather.json"), feedback=a.feedback, previous=prev)
+    cards = write_cards(cfg, cat, read_json(d / "gather.json"), feedback=a.feedback, previous=prev,
+                        photos=len(read_json(d / "photos.json", {}).get("used", [])))
     cards["category_key"] = cat["key"]
     photos.assign(cards, read_json(d / "photos.json", {}))
     write_json(d / "cards.json", cards)
@@ -109,13 +115,18 @@ def photo_lines(cards: dict, found: dict) -> list[str]:
     for p in found.get("used", []):
         lines.append(f"- [ ] `{p['file']}` {p['shows']}: **{p['license']}**, 출처 {p['credit'] or '표시 의무 없음'} "
                      f"([조건 확인한 페이지]({p['page_url']}), {p['checked']})")
+        if p.get("subject") == "interior":
+            lines.append("  - 실내 사진입니다. 그 시설이 사진의 상업적 이용을 제한하는지 확인해 주세요.")
+        if p.get("scale", 1) > 1.4:
+            lines.append(f"  - 원본이 작아 {p['scale']}배로 키웠습니다. 흐려 보이지 않는지 봐 주세요.")
     for name in own_photos(cards, found):
         lines.append(f"- [ ] `{name}`: 직접 올린 사진입니다. **상업적 이용과 편집을 허락받았는지** 확인해 주세요.")
     if len(lines) == 1:
         lines.append("- 조건이 확인된 사진이 없어 사진 없이 만들었습니다.")
+    lines += [f"- {n}" for n in found.get("notes", [])]
     if found.get("needs_permission"):
-        lines += ["", "허락을 받아야 쓸 수 있는 후보 (카드에 넣지 않음)"]
-        lines += [f"- [{p['shows'] or '사진'}]({p['page_url']}): {p['why']}" for p in found["needs_permission"]]
+        lines += ["", "쓰지 않은 후보와 이유 (허락을 받으면 쓸 수 있는 것도 있음)"]
+        lines += [f"- [{p['shows'] or '사진'}]({p['page_url']}): {p['why']}" for p in found["needs_permission"][:8]]
     return lines + [""]
 
 

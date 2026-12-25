@@ -47,29 +47,33 @@ def text(s: str | None) -> str:
     return escape((s or "").strip()).replace("\n", "<br>")
 
 
-def embed(path: Path, size: tuple[int, int], crop: tuple[float, float, float] = (1, 0.5, 0.5)) -> str:
+def embed(path: Path, size: tuple[int, int], crop: tuple[float, float, float] = (1, 0.5, 0.5),
+          mono: bool = False) -> str:
     """사진을 카드 크기로 맞춰 HTML 안에 넣습니다 (파일 하나만으로 열리도록)."""
     im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     zoom, cx, cy = crop
+    zoom = min(zoom, max(1, 2.2 / max(size[0] / im.width, size[1] / im.height)))  # 작은 사진은 덜 확대
     if zoom > 1:
         w, h = im.width / zoom, im.height / zoom
         x, y = (im.width - w) * cx, (im.height - h) * cy
         im = im.crop((round(x), round(y), round(x + w), round(y + h)))
     im = ImageOps.fit(im, size, Image.LANCZOS)
+    if mono:
+        im = ImageOps.grayscale(im).convert("RGB")
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=94)
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
 def image_src(name: str | None, asset_dir: Path | None, size, warnings: list[str], idx: int,
-              crop: tuple[float, float, float] = (1, 0.5, 0.5)) -> str | None:
+              crop: tuple[float, float, float] = (1, 0.5, 0.5), mono: bool = False) -> str | None:
     if not name or name == IMAGE_TOKEN:
         return None
     if name.startswith(("https://", "http://")):
         return name
     path = (asset_dir / Path(name).name) if asset_dir else None
     if path and path.is_file():
-        return embed(path, size, crop)
+        return embed(path, size, crop, mono)
     warnings.append(f"{idx}번 장: 사진 파일 {name} 을 찾지 못해 사진 없이 만들었습니다.")
     return None
 
@@ -113,18 +117,25 @@ def build_html(cards: dict, handle: str, theme: dict, asset_dir: Path | None,
     size, s, c, f = tuple(theme["size"]), theme["sizes"], theme["colors"], theme["fonts"]
     total = len(cards["slides"])
     dims = theme["image_dim"]
-    cover_image = next((sl.get("image") for sl in cards["slides"] if sl.get("type") == "cover"), None)
+    has_cover = any(sl.get("image") for sl in cards["slides"] if sl.get("type") == "cover")
+    pool = list(dict.fromkeys(sl["image"] for sl in cards["slides"] if sl.get("image"))) if has_cover else []
+    reused = 0
     slides = []
     for i, sl in enumerate(cards["slides"], start=1):
-        src, dim = image_src(sl.get("image"), asset_dir, size, warnings, i), dims["own"]
+        src, dim = image_src(sl.get("image"), asset_dir, size, warnings, i, mono=bool(sl.get("mono"))), dims["own"]
         if sl.get("type") == "cover":
             if not src:
                 warnings.append("표지 사진이 없어 짙은 단색 배경으로 만들었습니다.")
-        elif not src and cover_image:  # 사진이 없는 장은 표지 사진의 다른 부분을 씁니다
-            src, dim = image_src(cover_image, asset_dir, size, [], i, CROPS[i % len(CROPS)]), dims["reused"]
+        elif not src and pool:  # 사진이 없는 장은 이 카드의 사진을 번갈아, 다른 부분을 잘라 씁니다
+            src, dim = image_src(pool[reused % len(pool)], asset_dir, size, [], i, CROPS[i % len(CROPS)]), dims["reused"]
+            reused += 1
+        if src and sl.get("type") in ("text", "closing"):  # 밝은 사진에서도 글이 읽히도록
+            dim = max(dim, dims["text"])
         if sl.get("type") == "info":
             dim = max(dim, dims["info"])
         slides.append(slide_html(sl, src, dim, i, total, handle, cards.get("category", "")))
+    if reused:
+        warnings.append(f"쓸 수 있는 사진이 모자라 {reused}장은 앞에 나온 사진의 다른 부분을 썼습니다.")
     root = {
         "f-title": f'"{f["title"]}"', "f-body": f'"{f["body"]}"', "f-latin": f'"{f["latin"]}"',
         "bg": c["bg"], "text": c["text"], "mx": f'{s["margin_x"]}px', "tag": f'{s["cover_tag"]}px',
