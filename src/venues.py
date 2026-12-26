@@ -15,6 +15,7 @@ import re
 from typing import List, Literal
 from urllib.parse import quote, unquote, urlencode, urljoin, urlparse
 
+import requests
 from PIL import Image
 from pydantic import BaseModel
 
@@ -33,9 +34,18 @@ def _plain(s: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s or "")).split())
 
 
-def known(category: str, skip: list[str] = ()) -> list[dict]:
-    """무료 사진이 넉넉하다고 확인해 둔 장소 (data/venues.json). 최근에 다룬 장소는 뺍니다."""
+ENOUGH = 4        # 초안 하나에 필요한 서로 다른 사진 수
+_limited = False  # 서울연구원 자료실이 이번 실행에서 내려받기를 막았는지
+
+
+def known(category: str, skip: list[str] = (), archive: bool = True) -> list[dict]:
+    """무료 사진이 넉넉하다고 확인해 둔 장소 (data/venues.json). 최근에 다룬 장소는 뺍니다.
+
+    archive=False 면 서울연구원 자료실 없이도 사진이 넉넉한 곳만 돌려줍니다.
+    """
     places = [v for v in read_json(DATA / "venues.json", []) if category in v["for"]]
+    if not archive:
+        places = [v for v in places if sum(not p["page_url"].startswith(SEOUL) for p in v.get("photos", [])) >= ENOUGH]
     return [v for v in places if not set(v["ko"]) & set(skip)] or places
 
 
@@ -155,10 +165,30 @@ def seoul_original(page_url: str) -> str | None:
     purpose = str(load_config().get("seoul_photo_purpose") or "").strip()
     if not purpose:
         return None
+    global _limited
+    if _limited:  # 한 번 막히면 이번 실행에서는 더 요청하지 않습니다
+        raise RuntimeError("자료실 내려받기 제한")
     nid = page_url.rstrip("/").rsplit("/", 1)[-1]
-    url = fetch_json(f"{SEOUL}/photo-n-download", data={"nid": nid, "purpose": purpose, "purpose_detail": ""}).get("download_url")
+    try:
+        url = fetch_json(f"{SEOUL}/photo-n-download", data={"nid": nid, "purpose": purpose, "purpose_detail": ""}).get("download_url")
+    except requests.HTTPError as e:
+        _limited = e.response is not None and e.response.status_code == 429
+        raise
     url = urljoin(SEOUL, url) if url else None
     return url if url and urlparse(url).hostname == "data.si.re.kr" else None
+
+
+def archive_open() -> bool:
+    """자료실에서 지금 원본을 받을 수 있는지 한 장만 물어봅니다. 조사 비용을 쓰기 전에 확인합니다."""
+    if _limited:
+        return False
+    page = next((p["page_url"] for v in read_json(DATA / "venues.json", []) for p in v.get("photos", [])
+                 if p["page_url"].startswith(SEOUL)), None)
+    try:
+        return bool(page and seoul_original(page))
+    except Exception as e:
+        print("서울연구원 자료실에서 사진을 받을 수 없어 다른 사진이 있는 장소만 씁니다:", type(e).__name__)
+        return False
 
 
 def find(venue: dict | None) -> tuple[list[dict], list[str]]:

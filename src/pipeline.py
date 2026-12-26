@@ -48,7 +48,7 @@ def render(draft_dir: Path, cfg: dict):
     return len(r.images)
 
 
-NEED_PHOTOS = 4  # 앞 장마다 다른 사진 + 마지막 장(표지의 흑백) = 최소 5장
+NEED_PHOTOS = 4  # 앞 장마다 다른 사진 + 마지막 장(표지의 흑백) = 최소 5장 (venues.ENOUGH 와 같게)
 
 
 def _pick_with_photos(cfg, cat, topic, switch):
@@ -61,7 +61,19 @@ def _pick_with_photos(cfg, cat, topic, switch):
     for _ in range(1 if topic else 2):
         draft_id = now_kst().strftime("%Y%m%d-%H%M") + f"-{cat['key']}"
         d = DRAFTS / draft_id
-        places = [] if topic else venues.known(cat["key"], recent_venues())
+        places = []
+        if not topic:
+            archive = venues.archive_open()
+            for _ in cfg["categories"] if switch else [cat]:  # 쓸 장소가 없는 분류는 조사하지 않고 넘깁니다
+                places = venues.known(cat["key"], recent_venues(), archive)
+                if places or not switch:
+                    break
+                cat = category_after(cfg, cat["key"])
+            if not places:
+                tried.append(f"{cat['label']} (지금 사진을 받을 수 있는 장소 없음)")
+                break
+            draft_id = now_kst().strftime("%Y%m%d-%H%M") + f"-{cat['key']}"
+            d = DRAFTS / draft_id
         gathered = gather(cfg, cat, topic, places, skip)
         pick = gathered.get("pick") or {}
         if pick.get("name"):
