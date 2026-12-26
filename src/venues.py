@@ -18,7 +18,7 @@ from urllib.parse import quote, unquote, urlencode, urljoin, urlparse
 from PIL import Image
 from pydantic import BaseModel
 
-from common import DATA, load_config, read_json
+from common import DATA, load_config, log_usage, read_json
 
 WIKIDATA, COMMONS = "https://www.wikidata.org/w/api.php", "https://commons.wikimedia.org/w/api.php"
 OPENVERSE = "https://api.openverse.org/v1/images/"
@@ -256,6 +256,7 @@ def look(items: list[tuple[str, Image.Image]], cfg: dict, name: str, place: str)
         output_config={"effort": "low"}, output_format=Looks,
         betas=["server-side-fallback-2026-07-01"], fallbacks="default",
     )
+    log_usage("사진 확인", resp)
     if resp.stop_reason != "end_turn" or resp.parsed_output is None:
         raise RuntimeError(f"사진 확인이 끝나지 않음: {resp.stop_reason}")
     return {p.number: p for p in resp.parsed_output.photos}

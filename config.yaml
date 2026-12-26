@@ -70,7 +70,8 @@ cards:
 
 models:
   gather: "gemini-3.8-flash"   # 구글 검색 그라운딩으로 정보 수집 (모델명은 바뀔 수 있어요)
-  write: "claude-opus-5-6"     # 카드 문구·캡션 작성
+  research: "claude-sonnet-5-6" # Gemini 키가 없을 때 웹 조사 (토큰을 가장 많이 써서 저렴한 모델로)
+  write: "claude-opus-5-6"     # 사진 확인, 카드 문구·캡션 작성
 
 instagram:
   api_host: "https://graph.facebook.com"    # 'Unified login' 방식 기준

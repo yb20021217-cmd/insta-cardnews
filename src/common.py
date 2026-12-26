@@ -85,3 +85,12 @@ def category_by_key(cfg: dict, key: str) -> dict:
         if c["key"] == key or c["label"] == key:
             return c
     raise SystemExit(f"config.yaml 에 없는 분류입니다: {key}")
+
+
+def log_usage(step: str, resp) -> None:
+    """단계마다 쓴 토큰을 실행 기록에 남깁니다. 비용을 확인할 때 봅니다."""
+    u = getattr(resp, "usage", None)
+    n = lambda o, k: getattr(o, k, None) or 0
+    print(f"사용량 {step} ({getattr(resp, 'model', '?')}): 입력 {n(u, 'input_tokens')}, "
+          f"캐시 저장 {n(u, 'cache_creation_input_tokens')}, 캐시 읽기 {n(u, 'cache_read_input_tokens')}, "
+          f"출력 {n(u, 'output_tokens')}, 검색 {n(n(u, 'server_tool_use'), 'web_search_requests')}회")

@@ -10,7 +10,7 @@ from typing import List, Literal, Optional
 import anthropic
 from pydantic import BaseModel
 
-from common import now_kst
+from common import log_usage, now_kst
 
 
 class InfoItem(BaseModel):
@@ -124,6 +124,7 @@ def write_cards(cfg: dict, category: dict, gathered: dict, feedback: str | None 
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",
     )
+    log_usage("글쓰기", resp)
     if resp.stop_reason != "end_turn" or resp.parsed_output is None:
         raise RuntimeError(f"카드 문구를 만들지 못했습니다 (stop_reason={resp.stop_reason}). 다시 실행해 주세요.")
     cards = resp.parsed_output.model_dump(exclude_none=True)

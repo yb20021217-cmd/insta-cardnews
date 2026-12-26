@@ -10,7 +10,7 @@ import os
 
 import requests
 
-from common import covered_names, extract_json, now_kst
+from common import covered_names, extract_json, log_usage, now_kst
 
 GATHER_PROMPT = """당신은 예술과 공간 전문 리서처입니다. 오늘은 {today} 입니다.
 아래 조건에 맞는 '{label}' 소식을 웹에서 찾아 주세요.
@@ -111,7 +111,7 @@ def gather_claude(cfg: dict, prompt: str) -> dict:
     import anthropic
 
     client = anthropic.Anthropic()
-    model = cfg["models"]["write"]
+    model = cfg["models"].get("research") or cfg["models"]["write"]
     messages = [{"role": "user", "content": prompt}]
     tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 8},
              {"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 8, "max_content_tokens": 12000}]
@@ -120,6 +120,7 @@ def gather_claude(cfg: dict, prompt: str) -> dict:
             model=model, max_tokens=16000, messages=messages, tools=tools,
             output_config={"effort": "medium"},
         )
+        log_usage("웹 조사", resp)
         if resp.stop_reason != "pause_turn":
             break
         messages.append({"role": "assistant", "content": resp.content})
