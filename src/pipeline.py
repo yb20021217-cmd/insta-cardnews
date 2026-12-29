@@ -59,11 +59,13 @@ def _pick_with_photos(cfg, cat, topic, switch):
 
     skip, tried = [], []
     for _ in range(1 if topic else 2):
+        archive = bool(topic) or venues.archive_open()
+        if switch and not archive:  # 몇 곳 안 되는 장소에서 새 소식을 찾으면 조사비만 나가므로, 장소 자체를 소개하는 분류로 갑니다
+            cat = category_by_key(cfg, "space")
         draft_id = now_kst().strftime("%Y%m%d-%H%M") + f"-{cat['key']}"
         d = DRAFTS / draft_id
         places = []
         if not topic:
-            archive = venues.archive_open()
             for _ in cfg["categories"] if switch else [cat]:  # 쓸 장소가 없는 분류는 조사하지 않고 넘깁니다
                 places = venues.known(cat["key"], recent_venues(), archive)
                 if places or not switch:
@@ -93,7 +95,9 @@ def _pick_with_photos(cfg, cat, topic, switch):
             tried.append(f"{pick['name']} (쓸 수 있는 사진 {len(found['used'])}장{', ' + ', '.join(notes) if notes else ''})")
         else:
             tried.append(f"{cat['label']} (맞는 소식 없음)")
-        print("사진이 모자라 다른 주제를 찾습니다:", tried[-1])
+        print("초안을 만들지 못한 주제:", tried[-1])
+        if not archive:  # 남은 장소가 거의 없어 다시 조사해도 비용만 나갑니다
+            break
         if switch:
             cat = category_after(cfg, cat["key"])
     raise SystemExit("사진이 충분한 주제를 찾지 못해 초안을 만들지 않았습니다: " + " / ".join(tried))
