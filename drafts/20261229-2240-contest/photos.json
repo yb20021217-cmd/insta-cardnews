@@ -1,0 +1,46 @@
+{
+  "used": [
+    {
+      "file": "photo-1.jpg",
+      "license": "CC0 1.0",
+      "credit": "Martin Hahn, Wikimedia Commons",
+      "shows": "솔리튜드 궁전과 잔디밭",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Landappbw_853421_1817_Solitudeallee_Stuttgart.jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-2.jpg",
+      "license": "CC BY 3.0",
+      "credit": "qwesy qwesy, Wikimedia Commons",
+      "shows": "해 질 무렵의 솔리튜드 궁전",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Schloss_Solitude_-_panoramio_(1).jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-3.jpg",
+      "license": "CC0 1.0",
+      "credit": "k61s, Wikimedia Commons",
+      "shows": "솔리튜드 궁전 정면",
+      "subject": "building",
+      "scale": 1.25,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Landappbw_1026684_1818_Schlo%C3%9F_Solitude_Stuttgart.jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-4.jpg",
+      "license": "CC BY 3.0",
+      "credit": "qwesy qwesy, Wikimedia Commons",
+      "shows": "멀리서 본 솔리튜드 궁전",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Schloss_Solitude_-_panoramio.jpg",
+      "checked": "2026-12-29"
+    }
+  ],
+  "needs_permission": [],
+  "notes": []
+}

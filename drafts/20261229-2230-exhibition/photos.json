@@ -1,0 +1,56 @@
+{
+  "used": [
+    {
+      "file": "photo-1.jpg",
+      "license": "CC BY 4.0",
+      "credit": "Matt Brown, Wikimedia Commons",
+      "shows": "하늘에서 본 테이트 모던",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Tate_Modern_2026-07-08.jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-2.jpg",
+      "license": "CC0 1.0",
+      "credit": "Sophie Keen cadaea, Wikimedia Commons",
+      "shows": "테이트 모던 벽돌 외벽 모서리",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:A_Corner_of_the_Tate_Modern_(Unsplash).jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-3.jpg",
+      "license": "CC BY 2.0",
+      "credit": "chris.rycroft, Wikimedia Commons",
+      "shows": "테이트 모던 입구",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Entrance_to_the_Tate_Modern_art_gallery.jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-4.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Rob Deutscher from Melbourne, Australia, Wikimedia Commons",
+      "shows": "테이트 모던 굴뚝과 잔디밭",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Tate_Modern_(7994706567).jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-5.jpg",
+      "license": "CC BY 4.0",
+      "credit": "Derbrauni, Wikimedia Commons",
+      "shows": "테이트 모던 블라바트닉 빌딩",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Tate_Modern_2025-March_02.jpg",
+      "checked": "2026-12-29"
+    }
+  ],
+  "needs_permission": [],
+  "notes": []
+}

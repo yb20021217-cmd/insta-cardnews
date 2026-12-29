@@ -1,0 +1,24 @@
+{
+  "pick": {
+    "name": "시메온 바클레이 (Simeon Barclay)",
+    "venue": {
+      "ko": [
+        "미들즈브러 현대미술관"
+      ],
+      "en": [
+        "Middlesbrough Institute of Modern Art"
+      ]
+    }
+  },
+  "gathered_by": "리서치 파일(contemporary_art_cardnews_research_20261229.md)과 공식 누리집 직접 확인",
+  "sources": [
+    {
+      "title": "Tate - Simeon Barclay wins Turner Prize 2026 (2026. 12. 10)",
+      "url": "https://www.tate.org.uk/press/press-releases/simeon-barclay-wins-turner-prize-2026"
+    },
+    {
+      "title": "MIMA - Turner Prize 2026",
+      "url": "https://mima.art/exhibition/turner-prize-2026/"
+    }
+  ]
+}

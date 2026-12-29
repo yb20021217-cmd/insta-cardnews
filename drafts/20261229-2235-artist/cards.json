@@ -1,0 +1,111 @@
+{
+  "category": "주목할 작가",
+  "name": "시메온 바클레이 (Simeon Barclay)",
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "주목할 작가",
+      "tag_en": "Artist to watch, UK",
+      "title": "2026 터너상 수상자\n시메온 바클레이",
+      "title_en": "Simeon Barclay\nwins the Turner Prize 2026",
+      "image": "photo-1.jpg",
+      "photo_credit": "사진 Photo: Paul Hudson from United Kingdom, Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "type": "text",
+      "title": "첫 라이브 퍼포먼스 〈The Ruin〉",
+      "title_en": "The Ruin, a first live performance",
+      "body": "1980년대 허더즈필드에서 자란 경험으로\n영국다움과 남성성, 계급을 돌아봅니다.\n낭독에 타악기와 호른 연주가 어우러집니다.",
+      "body_en": "Drawing on his 1980s Huddersfield upbringing,\nit reflects on Britishness, masculinity and class\nthrough spoken word, percussion and horn.",
+      "image_caption": "2025년 공연장 중 한 곳, 헵워스 웨이크필드 The Hepworth Wakefield",
+      "image": "photo-2.jpg",
+      "photo_credit": "사진 Photo: Poliphilo, Wikimedia Commons / CC0 1.0"
+    },
+    {
+      "type": "text",
+      "title": "제조업 현장에서 미술로",
+      "title_en": "From manufacturing to art",
+      "body": "1975년 영국 허더즈필드에서 태어났습니다.\n젊은 시절을 제조업 현장에서 보낸 뒤\n2014년 골드스미스에서 석사를 마쳤습니다.",
+      "body_en": "Born in Huddersfield in 1975, he spent his\nformative years in manufacturing before\ncompleting an MFA at Goldsmiths in 2014.",
+      "image_caption": "MIMA, 미들즈브러 Middlesbrough",
+      "image": "photo-3.jpg",
+      "photo_credit": "사진 Photo: Paul Hudson from United Kingdom, Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "type": "info",
+      "title": "터너상 2026 전시",
+      "title_en": "Turner Prize 2026 exhibition",
+      "items": [
+        {
+          "label": "기간",
+          "label_en": "Dates",
+          "value": "2027년 3월 29일까지",
+          "value_en": "Until 29 March 2027"
+        },
+        {
+          "label": "장소",
+          "label_en": "Venue",
+          "value": "영국 미들즈브러, MIMA",
+          "value_en": "MIMA, Centre Square, Middlesbrough TS1 2AZ"
+        },
+        {
+          "label": "시간",
+          "label_en": "Hours",
+          "value": "화~토 10:00~16:30, 일 12:00~16:00",
+          "value_en": "Tue–Sat 10:00–16:30, Sun 12:00–16:00"
+        },
+        {
+          "label": "요금",
+          "label_en": "Admission",
+          "value": "무료, 사전 예약 권장",
+          "value_en": "Free, advance booking recommended"
+        }
+      ],
+      "image": "photo-4.jpg",
+      "photo_credit": "사진 Photo: Alex Liivet from Chester, United Kingdom, Wikimedia Commons / CC0 1.0"
+    },
+    {
+      "type": "closing",
+      "title": "올해의 이름을\n기억해 두세요",
+      "title_en": "A name to remember",
+      "body": "최종 후보 네 작가의 작업을\n한 전시에서 함께 볼 수 있습니다.\n무료 입장권은 MIMA 누리집에서 예약합니다.",
+      "body_en": "See all four shortlisted artists together.\nBook free tickets on the MIMA website.",
+      "sources": [
+        "테이트 Tate",
+        "MIMA"
+      ],
+      "image": "photo-1.jpg",
+      "mono": true,
+      "photo_credit": "사진 Photo: Paul Hudson from United Kingdom, Wikimedia Commons / CC BY 2.0"
+    }
+  ],
+  "caption": "2026 터너상 수상자, 시메온 바클레이\n\n영국 작가 시메온 바클레이가 2026년 12월 10일 터너상을 받았습니다. 상금은 2만 5천 파운드입니다. 수상작 〈The Ruin〉은 그의 첫 라이브 퍼포먼스로, 카리브해 출신 부모의 아들로 1980년대 허더즈필드에서 자란 경험을 낭독과 연주로 풀어냅니다. 최종 후보 네 작가의 전시는 영국 미들즈브러 MIMA에서 이어집니다. 카드의 사진은 작품이 아니라 전시와 공연이 열린 건물입니다.\n기간: 2027년 3월 29일까지 | 장소: 영국 미들즈브러 MIMA | 화~토 10:00~16:30, 일 12:00~16:00 | 무료, 사전 예약 권장 | mima.art\n\nSimeon Barclay won the £25,000 Turner Prize on 10 December 2026. The Ruin, his first live performance, draws on growing up in 1980s Huddersfield as the son of Caribbean parents. Work by all four shortlisted artists is on view at MIMA. Photos show the venues, not the works.\nUntil 29 March 2027 | MIMA, Centre Square, Middlesbrough TS1 2AZ | Tue–Sat 10:00–16:30, Sun 12:00–16:00 | Free, advance booking recommended | mima.art",
+  "hashtags": [
+    "#시메온바클레이",
+    "#터너상",
+    "#현대미술",
+    "#영국미술",
+    "#주목할작가",
+    "#SimeonBarclay",
+    "#TurnerPrize2026",
+    "#MIMA",
+    "#ContemporaryArt"
+  ],
+  "sources": [
+    {
+      "title": "Tate - Simeon Barclay wins Turner Prize 2026 (2026. 12. 10)",
+      "url": "https://www.tate.org.uk/press/press-releases/simeon-barclay-wins-turner-prize-2026"
+    },
+    {
+      "title": "MIMA - Turner Prize 2026",
+      "url": "https://mima.art/exhibition/turner-prize-2026/"
+    }
+  ],
+  "check_points": [
+    "작가와 작품 사진은 쓰지 않았습니다. 테이트의 보도용 사진과 © Peter Rupschl 사진은 허락이 필요합니다.",
+    "리서치 파일의 '16년간 제조업 근무'는 테이트 보도자료에 햇수가 없어 '젊은 시절'로만 적었습니다.",
+    "리서치 파일은 시상식 장소를 MIMA로 적었지만, 보도자료에는 티사이드 대학교(Teesside University)로 나옵니다. 카드에는 적지 않았습니다.",
+    "작가 이름의 한글 표기 '시메온 바클레이'는 리서치 파일을 따랐습니다."
+  ],
+  "category_key": "artist"
+}

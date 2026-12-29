@@ -1,0 +1,46 @@
+{
+  "used": [
+    {
+      "file": "photo-1.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Paul Hudson from United Kingdom, Wikimedia Commons",
+      "shows": "미들즈브러 현대미술관(MIMA) 외관",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Middlesbrough_Walk_(38537718794).jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-2.jpg",
+      "license": "CC0 1.0",
+      "credit": "Poliphilo, Wikimedia Commons",
+      "shows": "헵워스 웨이크필드 외관",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:The_Hepworth_Wakefield_2.JPG",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-3.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Paul Hudson from United Kingdom, Wikimedia Commons",
+      "shows": "미들즈브러 현대미술관(MIMA) 외관",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Middlesbrough_Walk_(39245282391).jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-4.jpg",
+      "license": "CC0 1.0",
+      "credit": "Alex Liivet from Chester, United Kingdom, Wikimedia Commons",
+      "shows": "미들즈브러 현대미술관(MIMA) 내부",
+      "subject": "interior",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Angles_(33462998525).jpg",
+      "checked": "2026-12-29"
+    }
+  ],
+  "needs_permission": [],
+  "notes": []
+}

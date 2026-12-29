@@ -1,0 +1,104 @@
+{
+  "category": "공모전 소식",
+  "name": "아카데미 슐로스 졸리투데 웹 레지던시 23기 (Web Residencies No. 23)",
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "공모전 소식",
+      "tag_en": "Open call, online",
+      "title": "집에서 참여하는\n독일 웹 레지던시",
+      "title_en": "Akademie Schloss Solitude\nWeb Residencies No. 23",
+      "image": "photo-1.jpg",
+      "photo_credit": "사진 Photo: Martin Hahn, Wikimedia Commons / CC0 1.0"
+    },
+    {
+      "type": "text",
+      "title": "만약에, 라는 매뉴얼",
+      "title_en": "WHAT IF …? Manuals for Uncertain Times",
+      "body": "통신망이 끊기고 정보를 믿을 수 없다면\n우리는 어떻게 움직일 수 있을까요.\n불확실한 시대의 대안 매뉴얼을 찾습니다.",
+      "body_en": "What if networks fail and information\ncan’t be trusted? The call seeks\nalternative manuals for uncertain times.",
+      "image": "photo-2.jpg",
+      "photo_credit": "사진 Photo: qwesy qwesy, Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "type": "text",
+      "title": "여덟 팀에 2,400유로씩",
+      "title_en": "Eight projects, €2,400 each",
+      "body": "여덟 개 프로젝트를 뽑아 지원금을 줍니다.\n2027년 2월 25일부터 4월 25일까지\n8주 동안 모두 온라인으로 진행합니다.",
+      "body_en": "Eight proposals each receive a €2,400 grant\nand an eight-week residency, fully online,\nfrom 25 February to 25 April 2027.",
+      "image": "photo-3.jpg",
+      "photo_credit": "사진 Photo: k61s, Wikimedia Commons / CC0 1.0"
+    },
+    {
+      "type": "info",
+      "title": "지원 안내",
+      "title_en": "How to apply",
+      "items": [
+        {
+          "label": "마감",
+          "label_en": "Deadline",
+          "value": "2027년 1월 15일 14:00 (한국 22:00)",
+          "value_en": "15 January 2027, 14:00 CET"
+        },
+        {
+          "label": "대상",
+          "label_en": "Eligibility",
+          "value": "모든 분야 예술가, 나이 제한 없음",
+          "value_en": "Artists of all disciplines, no age limit"
+        },
+        {
+          "label": "비용",
+          "label_en": "Fee",
+          "value": "무료",
+          "value_en": "Free of charge"
+        },
+        {
+          "label": "접수",
+          "label_en": "Submit",
+          "value": "온라인, 영어로 한 사람(팀) 한 건",
+          "value_en": "Online, in English, one per applicant"
+        }
+      ],
+      "image": "photo-4.jpg",
+      "photo_credit": "사진 Photo: qwesy qwesy, Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "type": "closing",
+      "title": "포트폴리오부터\n영어로 정리해 두세요",
+      "title_en": "Start with your portfolio,\nin English",
+      "body": "PDF 10쪽, 10MB 이내로 준비합니다.\n1월 10일까지는 문의에 답하지 않으니\n마감보다 넉넉히 앞서 내는 편이 좋습니다.",
+      "body_en": "PDF, up to 10 pages and 10 MB.\nNo support until 10 January,\nso submit well ahead of the deadline.",
+      "sources": [
+        "아카데미 슐로스 졸리투데 Akademie Schloss Solitude"
+      ],
+      "image": "photo-1.jpg",
+      "mono": true,
+      "photo_credit": "사진 Photo: Martin Hahn, Wikimedia Commons / CC0 1.0"
+    }
+  ],
+  "caption": "집에서 참여하는 독일 웹 레지던시\n\n독일 슈투트가르트의 아카데미 슐로스 졸리투데가 대만 타이베이의 C-LAB과 함께 웹 레지던시 23기를 모집합니다. 주제는 'WHAT IF …? Manuals for Uncertain Times'입니다. 여덟 개 프로젝트를 뽑아 각각 2,400유로를 지원하고, 8주 동안 온라인으로 진행합니다. 영문 콘셉트 글(1,000~1,500자), 가로형 대표 이미지, 약력, 포트폴리오 PDF 등을 온라인으로 냅니다.\n마감: 2027년 1월 15일 14:00 CET(한국 시간 22:00) | 대상: 모든 분야 예술가, 나이 제한 없음 | 지원 비용 무료 | akademie-solitude.de\n\nAkademie Schloss Solitude, with C-LAB in Taipei, invites proposals for Web Residencies No. 23, 'WHAT IF …? Manuals for Uncertain Times'. Eight projects each receive €2,400 and an eight-week online residency from 25 February to 25 April 2027.\nDeadline: 15 January 2027, 14:00 CET | Artists of all disciplines, no age limit | Free of charge | akademie-solitude.de",
+  "hashtags": [
+    "#공모전",
+    "#레지던시",
+    "#웹레지던시",
+    "#디지털아트",
+    "#작가공모",
+    "#AkademieSchlossSolitude",
+    "#WebResidency",
+    "#OpenCall",
+    "#DigitalArt"
+  ],
+  "sources": [
+    {
+      "title": "Akademie Schloss Solitude - Call for Web Residencies No. 23",
+      "url": "https://www.akademie-solitude.de/de/call-for-web-residencies-no-23-what-if/"
+    }
+  ],
+  "check_points": [
+    "공고문 안에서 마감 시각이 CET(한국 22:00)와 CEST(한국 21:00)로 섞여 있습니다. 세 번 적힌 CET를 따랐으며, 주최 측(webresidencies@akademie-solitude.de)에 확인하면 가장 확실합니다.",
+    "리서치 파일의 '국적 제한 없음'은 공고문에 그대로 적혀 있지 않습니다. 공고에는 '모든 분야 예술가, 나이 제한 없음'만 있어 카드에도 그렇게 적었습니다.",
+    "사진은 솔리튜드 궁전입니다. 레지던시는 온라인이라 이곳에 머무는 것이 아닙니다.",
+    "1월 15일이 마감이라 늦어도 1월 초에는 올려야 쓸모가 있습니다."
+  ],
+  "category_key": "contest"
+}

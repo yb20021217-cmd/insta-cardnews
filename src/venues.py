@@ -41,12 +41,16 @@ _limited = False  # 서울연구원 자료실이 이번 실행에서 내려받�
 def known(category: str, skip: list[str] = (), archive: bool = True) -> list[dict]:
     """무료 사진이 넉넉하다고 확인해 둔 장소 (data/venues.json). 최근에 다룬 장소는 뺍니다.
 
-    archive=False 면 서울연구원 자료실 없이도 사진이 넉넉한 곳만 돌려주고, 모두 최근에 다뤘으면 빈 목록을 돌려줍니다.
+    archive=False 면 서울연구원 자료실 없이도 사진이 넉넉한 곳만 돌려줍니다. 이때 새 소식을 찾는 분류는 한 곳뿐이면 조사비만
+    나가기 쉬워 빈 목록을 돌려줍니다 (장소 자체를 소개하는 space 는 한 곳이어도 됨).
     """
     places = [v for v in read_json(DATA / "venues.json", []) if category in v["for"]]
     if not archive:
         places = [v for v in places if sum(not p["page_url"].startswith(SEOUL) for p in v.get("photos", [])) >= ENOUGH]
-    return [v for v in places if not set(v["ko"]) & set(skip)] or (places if archive else [])
+    fresh = [v for v in places if not set(v["ko"]) & set(skip)]
+    if archive:
+        return fresh or places
+    return fresh if category == "space" or len(fresh) > 1 else []
 
 
 def complete(venue: dict | None) -> dict | None:

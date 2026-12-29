@@ -1,0 +1,55 @@
+# 내 컴퓨터에서 만든 초안을 푸시하면 승인 요청 이슈(=알림 메일)를 보냅니다. AI 를 쓰지 않아 API 비용이 없습니다.
+# 봇이 GITHUB_TOKEN 으로 올린 초안은 이 워크플로우를 깨우지 않으므로 draft.yml, approve.yml 과 겹치지 않습니다.
+name: 승인 요청 보내기
+
+on:
+  push:
+    branches: [main]
+    paths: ["drafts/*/cards.json"]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: cardnews-request
+
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 승인 요청 이슈 열기 (이미 있으면 새 미리보기로 바꾸기)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          gh label create cardnews-draft --color C2A27A --description "승인 대기 카드뉴스" --force
+          for id in $(git diff --name-only --diff-filter=AM "$BEFORE" "$SHA" -- 'drafts/*/cards.json' | cut -d/ -f2); do
+            status=$(jq -r .status "drafts/$id/meta.json")
+            if [ "$status" != "draft" ]; then echo "건너뜀: $id ($status)"; continue; fi
+            python src/pipeline.py issue-body --id "$id" --repo "$REPO" --sha "$SHA"
+            body="drafts/$id/issue.md"
+            num=$(gh issue list --state open --label cardnews-draft --limit 100 --json number,body \
+              --jq "[.[] | select(.body | contains(\"draft-id: $id \"))][0].number // empty")
+            if [ -n "$num" ]; then
+              gh issue edit "$num" --body-file "$body"
+              gh issue comment "$num" --body-file "$body"
+            else
+              gh issue create --title "[승인 요청] $(jq -r .name "drafts/$id/cards.json")" \
+                --body-file "$body" --label cardnews-draft --assignee "$OWNER"
+            fi
+          done
