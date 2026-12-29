@@ -1,0 +1,100 @@
+{
+  "category": "머무는 공간",
+  "name": "르 네그레스코 (Hôtel Le Negresco)",
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "머무는 공간",
+      "tag_en": "Stay in Nice, France",
+      "title": "미술품 6천 점과\n머무는 호텔",
+      "title_en": "Hôtel Le Negresco",
+      "image": "photo-1.jpg",
+      "photo_credit": "사진 Photo: Mister No, Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "type": "text",
+      "title": "유리 돔 아래의 홀",
+      "title_en": "Beneath the glass dome",
+      "body": "1913년 1월 니스 해변에 문을 열었습니다.\n건축가 에두아르 장 니에르만이\n타원형 홀을 네 개의 날개로 감쌌습니다.",
+      "body_en": "Opened in Nice in January 1913.\nÉdouard-Jean Niermans wrapped four wings\naround an elliptical, glass-roofed hall.",
+      "image": "photo-2.jpg",
+      "photo_credit": "사진 Photo: Georges Jansoone (JoJan), Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "type": "text",
+      "title": "다섯 세기의 수집품",
+      "title_en": "Five centuries of collecting",
+      "body": "전 소유주 잔 오지에가 모은\n6,000점이 넘는 작품과 가구가 있습니다.\n옛 초상화와 현대 조각이 함께 놓였습니다.",
+      "body_en": "Former owner Jeanne Augier gathered\nover 6,000 works and pieces of furniture,\nold portraits beside modern sculpture."
+    },
+    {
+      "type": "info",
+      "title": "머물기 전에",
+      "title_en": "Before you stay",
+      "items": [
+        {
+          "label": "장소",
+          "label_en": "Address",
+          "value": "프랑스 니스, 프롬나드 데 장글레 37",
+          "value_en": "37 Promenade des Anglais, 06000 Nice"
+        },
+        {
+          "label": "요금",
+          "label_en": "Rates",
+          "value": "확인 못 함, 공식 누리집에서 확인",
+          "value_en": "Check the official website"
+        },
+        {
+          "label": "예약",
+          "label_en": "Booking",
+          "value": "lenegresco.com",
+          "value_en": "lenegresco.com"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "title": "니스 여행 목록에\n저장해 두세요",
+      "title_en": "Save this\nfor your trip to Nice",
+      "body": "묵지 않아도 이용할 수 있는\n레스토랑과 바가 있습니다.\n운영 시간은 누리집에서 확인해 주세요.",
+      "body_en": "Its restaurants and bar also welcome\nnon-residents. Check opening hours\non the hotel website.",
+      "sources": [
+        "Along the Côte"
+      ],
+      "image": "photo-1.jpg",
+      "mono": true,
+      "photo_credit": "사진 Photo: Mister No, Wikimedia Commons / CC BY 3.0"
+    }
+  ],
+  "caption": "미술품 6천 점과 머무는 호텔, 르 네그레스코\n\n1913년 1월 프랑스 니스의 프롬나드 데 장글레에 문을 연 호텔입니다. 건축가 에두아르 장 니에르만이 설계했고, 전 소유주 잔 오지에가 모은 6,000점이 넘는 작품과 가구가 곳곳에 놓여 있습니다.\n장소: 프랑스 니스 37 Promenade des Anglais | 요금과 예약: lenegresco.com\n\nHôtel Le Negresco opened on the Promenade des Anglais in January 1913. Designed by Édouard-Jean Niermans, it holds over 6,000 works and pieces of furniture gathered by former owner Jeanne Augier.\n37 Promenade des Anglais, 06000 Nice | lenegresco.com",
+  "hashtags": [
+    "#르네그레스코",
+    "#니스여행",
+    "#프랑스호텔",
+    "#아트호텔",
+    "#건축여행",
+    "#LeNegresco",
+    "#Nice",
+    "#ArtHotel",
+    "#BelleEpoque"
+  ],
+  "sources": [
+    {
+      "title": "Along the Côte - Le Negresco, Nice: History, Architecture & Art",
+      "url": "https://alongthecote.com/the-negresco-in-nice/"
+    },
+    {
+      "title": "Hôtel Le Negresco (공식 누리집)",
+      "url": "https://www.lenegresco.com/en"
+    }
+  ],
+  "check_points": [
+    "보류: 바로 쓸 수 있는 사진이 2장뿐이라 프로젝트 기준(4장)에 못 미칩니다. 공식 사진을 쓰려면 info@lenegresco.com, concierge@lenegresco.com, +33 4 93 16 64 00으로 허락을 구해야 합니다. 이 초안에는 공식 사진을 쓰지 않았습니다.",
+    "리서치 파일이 크기를 확인하지 못한 사진 2장은 4,000×3,000px와 2,592×1,952px, CC BY 3.0으로 확인해 임시로 썼습니다.",
+    "공식 누리집이 접속을 거절해 내용을 직접 대조하지 못했습니다. 카드 내용은 리서치 파일과 Along the Côte 글에 따른 것이라 게시 전에 확인이 필요합니다.",
+    "스위트 수가 출처마다 다릅니다(공식 26개 / Explorissima 28개). 카드에 적지 않았습니다.",
+    "실내 사진 아래쪽에 조각이 작게 보입니다. 게시하려면 다른 사진으로 바꾸는 편이 안전합니다.",
+    "확인 못 함(리서치 파일): 공식 1박 요금과 세금 포함 여부, 공항·역에서 걸리는 시간, 비숙박객의 살롱 로얄 관람과 스파 예약 가능 여부."
+  ],
+  "category_key": "stay"
+}

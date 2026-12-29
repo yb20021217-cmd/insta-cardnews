@@ -1,0 +1,62 @@
+{
+  "used": [
+    {
+      "file": "photo-1.jpg",
+      "license": "CC BY 3.0",
+      "credit": "qwesy qwesy, Wikimedia Commons",
+      "shows": "그랜드호텔 기스바흐 외관",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Grandhotel_Giessbach_-_panoramio.jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-2.jpg",
+      "license": "CC BY 3.0",
+      "credit": "qwesy qwesy, Wikimedia Commons",
+      "shows": "브리엔츠 호수와 그랜드호텔 기스바흐",
+      "subject": "landscape",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Grand_Hotel_Giessbach_-_panoramio.jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-3.jpg",
+      "license": "CC BY 2.5",
+      "credit": "Andre Schild, Wikimedia Commons",
+      "shows": "기스바흐 케이블카",
+      "subject": "landscape",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Giessbachbahn.jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-4.jpg",
+      "license": "CC BY 3.0",
+      "credit": "qwesy qwesy, Wikimedia Commons",
+      "shows": "기스바흐 폭포와 호텔",
+      "subject": "landscape",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Grandhotel_Giessbach_an_den_Giessbacher_Wasserf%C3%A4lle_-_panoramio.jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-5.jpg",
+      "license": "CC BY 3.0",
+      "credit": "qwesy qwesy, Wikimedia Commons",
+      "shows": "호텔 정원의 천연 수영장",
+      "subject": "landscape",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Grandhotel_Giessbach_-_panoramio_(1).jpg",
+      "checked": "2026-12-29"
+    }
+  ],
+  "needs_permission": [
+    {
+      "shows": "객실, 레스토랑, 폭포 야경 공식 사진",
+      "page_url": "https://giessbach.ch/en",
+      "why": "호텔 허락 필요 (grandhotel@giessbach.ch, +41 33 952 25 25)"
+    }
+  ],
+  "notes": []
+}

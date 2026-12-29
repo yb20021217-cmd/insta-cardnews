@@ -1,0 +1,62 @@
+{
+  "used": [
+    {
+      "file": "photo-1.jpg",
+      "license": "CC BY 4.0",
+      "credit": "Mobius6, Wikimedia Commons",
+      "shows": "덕수궁 전각 처마와 석조전",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Deoksugung_Palace_20240409_030.jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-2.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Richard Mortel from Riyadh, Saudi Arabia, Wikimedia Commons",
+      "shows": "덕수궁 석조전 기둥",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Deoksugung_Palace,_Seoul_(53)_(39307214080).jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-3.jpg",
+      "license": "CC BY 4.0",
+      "credit": "Mobius6, Wikimedia Commons",
+      "shows": "덕수궁 석조전 회랑",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Deoksugung_Palace_20240409_080.jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-4.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Richard Mortel from Riyadh, Saudi Arabia, Wikimedia Commons",
+      "shows": "덕수궁 석조전 야경",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Deoksugung_Palace,_Seoul_(16)_(41116167151).jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-5.jpg",
+      "license": "CC BY 4.0",
+      "credit": "Mobius6, Wikimedia Commons",
+      "shows": "덕수궁 석조전과 분수 정원",
+      "subject": "landscape",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Deoksugung_Palace_20240409_040.jpg",
+      "checked": "2026-12-29"
+    }
+  ],
+  "needs_permission": [
+    {
+      "shows": "출품작 도판과 전시 전경",
+      "page_url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=2&exhId=202601120002030",
+      "why": "작품 저작권과 미술관 허락 필요 (홍보고객과 02-3701-9535, 기획총괄과 02-3701-9819, lethe11@korea.kr)"
+    }
+  ],
+  "notes": []
+}

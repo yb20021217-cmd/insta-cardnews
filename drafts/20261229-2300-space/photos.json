@@ -1,0 +1,62 @@
+{
+  "used": [
+    {
+      "file": "photo-1.jpg",
+      "license": "CC BY 3.0",
+      "credit": "Mikel Arrazola, Wikimedia Commons",
+      "shows": "하늘에서 본 빌바오 구겐하임 미술관",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Guggenheim_Bilbao_aerial_view.jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-2.jpg",
+      "license": "CC BY 3.0",
+      "credit": "giomodica, Wikimedia Commons",
+      "shows": "빌바오 구겐하임 미술관 티타늄 외벽",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Bilbao_-_Guggenheim_Museum_-_panoramio.jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-3.jpg",
+      "license": "CC BY 3.0",
+      "credit": "Santi Garcia, Wikimedia Commons",
+      "shows": "빌바오 구겐하임 미술관 외벽과 계단",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Abando,_Bilbo,_Bizkaia,_Spain_-_panoramio_-_Santi_Garcia_(1).jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-4.jpg",
+      "license": "CC BY 2.0",
+      "credit": "candi... from Sabadell, España, Wikimedia Commons",
+      "shows": "빌바오 구겐하임 미술관 외관",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Arquitectura_complicada_(28264301060).jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-5.jpg",
+      "license": "CC BY 3.0",
+      "credit": "José M Blanco, Wikimedia Commons",
+      "shows": "네르비온 강변의 빌바오 구겐하임 미술관",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Guggenheim_Bilbao_Museum.jpg",
+      "checked": "2026-12-29"
+    }
+  ],
+  "needs_permission": [
+    {
+      "shows": "아트리움, 리처드 세라 작품, 전시 전경 공식 사진",
+      "page_url": "https://www.guggenheim-bilbao.eus/en",
+      "why": "작품 저작권과 미술관 허락 필요 (media@guggenheim-bilbao.eus)"
+    }
+  ],
+  "notes": []
+}

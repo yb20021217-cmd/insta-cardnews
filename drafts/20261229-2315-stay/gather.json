@@ -1,0 +1,24 @@
+{
+  "pick": {
+    "name": "르 네그레스코 (Hôtel Le Negresco)",
+    "venue": {
+      "ko": [
+        "르 네그레스코"
+      ],
+      "en": [
+        "Hôtel Le Negresco"
+      ]
+    }
+  },
+  "gathered_by": "리서치 파일(contemporary_art_cardnews_research_20261229_v2.md)과 공식 누리집 직접 확인",
+  "sources": [
+    {
+      "title": "Along the Côte - Le Negresco, Nice: History, Architecture & Art",
+      "url": "https://alongthecote.com/the-negresco-in-nice/"
+    },
+    {
+      "title": "Hôtel Le Negresco (공식 누리집)",
+      "url": "https://www.lenegresco.com/en"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "pick": {
+    "name": "빌바오 구겐하임 미술관 (Guggenheim Museum Bilbao)",
+    "venue": {
+      "ko": [
+        "빌바오 구겐하임 미술관"
+      ],
+      "en": [
+        "Guggenheim Museum Bilbao"
+      ]
+    }
+  },
+  "gathered_by": "리서치 파일(contemporary_art_cardnews_research_20261229_v2.md)과 공식 누리집 직접 확인",
+  "sources": [
+    {
+      "title": "Guggenheim Museum Bilbao - Plan your visit",
+      "url": "https://www.guggenheim-bilbao.eus/en/plan-your-visit"
+    },
+    {
+      "title": "Guggenheim Museum Bilbao - The construction",
+      "url": "https://www.guggenheim-bilbao.eus/en/the-building/the-construction"
+    },
+    {
+      "title": "Guggenheim Museum Bilbao - The building",
+      "url": "https://www.guggenheim-bilbao.eus/en/the-building"
+    },
+    {
+      "title": "Guggenheim Museum Bilbao - Exhibitions",
+      "url": "https://www.guggenheim-bilbao.eus/en/exhibitions"
+    }
+  ]
+}

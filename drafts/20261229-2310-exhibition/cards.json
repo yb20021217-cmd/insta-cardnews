@@ -1,0 +1,118 @@
+{
+  "category": "새 전시",
+  "name": "파리(巴里)의 이방인 (Strangers in Paris)",
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "새 전시",
+      "tag_en": "Exhibition in Seoul",
+      "title": "덕수궁에서 만나는\n파리의 이방인",
+      "title_en": "Strangers in Paris\nat MMCA Deoksugung",
+      "image": "photo-1.jpg",
+      "photo_credit": "사진 Photo: Mobius6, Wikimedia Commons / CC BY 4.0"
+    },
+    {
+      "type": "text",
+      "title": "파리로 간 한국 미술가들",
+      "title_en": "Korean artists who went to Paris",
+      "body": "1925년 이종우가 한국 미술가로는\n처음 파리로 건너갔습니다.\n전시는 여기에서 출발합니다.",
+      "body_en": "In 1925 a Korean artist moved to Paris\nfor the first time.\nThe exhibition begins there.",
+      "image": "photo-2.jpg",
+      "photo_credit": "사진 Photo: Richard Mortel from Riyadh, Saudi Arabia, Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "type": "text",
+      "title": "1950~1970년대, 새로운 미술",
+      "title_en": "New art, 1950s to 1970s",
+      "body": "한국전쟁 이후 많은 미술가가\n프랑스로 건너가 여러 나라 작가와 교류하며\n자신만의 세계를 만들었습니다.",
+      "body_en": "After the Korean War, many artists left\nfor France, met peers from around the world\nand found their own language.",
+      "image": "photo-3.jpg",
+      "photo_credit": "사진 Photo: Mobius6, Wikimedia Commons / CC BY 4.0"
+    },
+    {
+      "type": "text",
+      "title": "밤에도 여는 미술관",
+      "title_en": "Open late, twice a week",
+      "body": "수요일과 토요일은 밤 9시까지 열고\n저녁 6시부터는 전시 관람이 무료입니다.\n덕수궁 입장은 저녁 8시에 마감합니다.",
+      "body_en": "Open until 21:00 on Wed and Sat,\nwith free exhibition entry from 18:00.\nPalace gate entry closes at 20:00.",
+      "image": "photo-4.jpg",
+      "photo_credit": "사진 Photo: Richard Mortel from Riyadh, Saudi Arabia, Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "type": "info",
+      "title": "전시 정보",
+      "title_en": "Plan your visit",
+      "items": [
+        {
+          "label": "기간",
+          "label_en": "Dates",
+          "value": "2027년 5월 9일까지",
+          "value_en": "Until 9 May 2027"
+        },
+        {
+          "label": "장소",
+          "label_en": "Venue",
+          "value": "국립현대미술관 덕수궁, 1~4전시실",
+          "value_en": "MMCA Deoksugung, Galleries 1–4, Seoul"
+        },
+        {
+          "label": "시간",
+          "label_en": "Hours",
+          "value": "10:00~18:00, 수·토 21:00까지",
+          "value_en": "10:00–18:00, until 21:00 Wed and Sat"
+        },
+        {
+          "label": "요금",
+          "label_en": "Admission",
+          "value": "2,000원, 덕수궁 1,000원 별도",
+          "value_en": "KRW 2,000, plus KRW 1,000 palace entry"
+        }
+      ],
+      "image": "photo-5.jpg",
+      "photo_credit": "사진 Photo: Mobius6, Wikimedia Commons / CC BY 4.0"
+    },
+    {
+      "type": "closing",
+      "title": "덕수궁 산책과 함께\n저장해 두세요",
+      "title_en": "Save this\nfor a walk in the palace",
+      "body": "매주 월요일과 1월 1일은 쉽니다.\n가기 전에 국립현대미술관 누리집에서\n관람 안내를 확인해 주세요.",
+      "body_en": "Closed Mondays and 1 January.\nCheck the MMCA website before you go.",
+      "sources": [
+        "국립현대미술관 MMCA"
+      ],
+      "image": "photo-1.jpg",
+      "mono": true,
+      "photo_credit": "사진 Photo: Mobius6, Wikimedia Commons / CC BY 4.0"
+    }
+  ],
+  "caption": "덕수궁에서 만나는 파리의 이방인\n\n국립현대미술관 덕수궁에서 《파리(巴里)의 이방인》이 열리고 있습니다. 한국 미술가로는 처음 1925년 파리로 건너간 이종우를 시작으로, 1950~1970년대 프랑스로 간 미술가들의 작업을 살펴봅니다. 낯선 곳에서 정체성을 고민하고 새로운 주제와 매체를 실험한 과정을 따라갑니다. 카드의 사진은 전시작이 아니라 덕수궁 석조전 일대입니다.\n기간: 2027년 5월 9일까지 | 장소: 국립현대미술관 덕수궁 1~4전시실 | 10:00~18:00, 수·토 21:00까지 | 2,000원, 덕수궁 입장료 1,000원 별도 | mmca.go.kr\n\nStrangers in Paris at MMCA Deoksugung follows Korean artists who moved to France, from the first in 1925 to those of the 1950s–1970s. Photos show the palace grounds, not the works on view.\nUntil 9 May 2027 | MMCA Deoksugung, Seoul | 10:00–18:00, until 21:00 Wed and Sat | KRW 2,000, plus KRW 1,000 palace entry | mmca.go.kr",
+  "hashtags": [
+    "#파리의이방인",
+    "#국립현대미술관",
+    "#덕수궁",
+    "#서울전시",
+    "#한국근현대미술",
+    "#MMCA",
+    "#Deoksugung",
+    "#SeoulExhibition",
+    "#KoreanArt"
+  ],
+  "sources": [
+    {
+      "title": "국립현대미술관 - 파리(巴里)의 이방인",
+      "url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=2&exhId=202601120002030"
+    },
+    {
+      "title": "국립현대미술관 - 덕수궁 관람 안내",
+      "url": "https://www.mmca.go.kr/visitingInfo/deoksugungInfo.do"
+    }
+  ],
+  "check_points": [
+    "리서치 파일은 A등급 사진이 1장(부족)이라고 했지만, 크기와 조건을 채우는 CC BY 사진을 더 찾아 그것만 썼습니다. 공식 사진은 쓰지 않았습니다.",
+    "참여 작가 수가 다릅니다. 리서치 파일(popga 인용)은 한국 작가 23명, 공식 페이지는 한국 작가 60명과 외국 작가 23명입니다. 카드에 적지 않았습니다.",
+    "석조전은 동관과 서관이 있고 미술관은 서관입니다. 사진에 동관이 섞였을 수 있어 '석조전'으로만 적었습니다.",
+    "영어 전시 제목 Strangers in Paris는 리서치 파일을 따랐습니다. 공식 표기인지 확인해 주세요.",
+    "확인 못 함(리서치 파일): 사전 예매가 꼭 필요한지."
+  ],
+  "category_key": "exhibition"
+}

@@ -1,0 +1,28 @@
+{
+  "pick": {
+    "name": "그랜드호텔 기스바흐 (Grandhotel Giessbach)",
+    "venue": {
+      "ko": [
+        "그랜드호텔 기스바흐"
+      ],
+      "en": [
+        "Grandhotel Giessbach"
+      ]
+    }
+  },
+  "gathered_by": "리서치 파일(contemporary_art_cardnews_research_20261229_v2.md)과 공식 누리집 직접 확인",
+  "sources": [
+    {
+      "title": "Grandhotel Giessbach - Home",
+      "url": "https://giessbach.ch/en"
+    },
+    {
+      "title": "Grandhotel Giessbach - History",
+      "url": "https://giessbach.ch/en/geschichte"
+    },
+    {
+      "title": "Grandhotel Giessbach - Hotel & Rooms",
+      "url": "https://www.giessbach.ch/en/hotel-zimmer"
+    }
+  ]
+}

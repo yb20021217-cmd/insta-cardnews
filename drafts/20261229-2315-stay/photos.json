@@ -1,0 +1,32 @@
+{
+  "used": [
+    {
+      "file": "photo-1.jpg",
+      "license": "CC BY 3.0",
+      "credit": "Mister No, Wikimedia Commons",
+      "shows": "르 네그레스코 야경",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Hotel_Negresco_-_panoramio_(2).jpg",
+      "checked": "2026-12-29"
+    },
+    {
+      "file": "photo-2.jpg",
+      "license": "CC BY 3.0",
+      "credit": "Georges Jansoone (JoJan), Wikimedia Commons",
+      "shows": "르 네그레스코 살롱 로얄의 유리 천장과 샹들리에",
+      "subject": "interior",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Nice004.jpg",
+      "checked": "2026-12-29"
+    }
+  ],
+  "needs_permission": [
+    {
+      "shows": "외관, 실내, 객실 공식 보도 사진",
+      "page_url": "https://www.lenegresco.com/media",
+      "why": "호텔 허락 필요 (info@lenegresco.com, concierge@lenegresco.com, +33 4 93 16 64 00)"
+    }
+  ],
+  "notes": []
+}

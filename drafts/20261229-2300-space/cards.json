@@ -1,0 +1,126 @@
+{
+  "category": "예술 공간",
+  "name": "빌바오 구겐하임 미술관 (Guggenheim Museum Bilbao)",
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "예술 공간",
+      "tag_en": "Art space in Bilbao",
+      "title": "티타늄으로 지은\n강변의 미술관",
+      "title_en": "Guggenheim Museum Bilbao",
+      "image": "photo-1.jpg",
+      "photo_credit": "사진 Photo: Mikel Arrazola, Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "type": "text",
+      "title": "약 3만 3천 장의 티타늄",
+      "title_en": "Some 33,000 titanium sheets",
+      "body": "건축가 프랭크 게리는 외벽 재료로\n아주 얇은 티타늄 판을 골랐습니다.\n유리와 석회암이 함께 쓰였습니다.",
+      "body_en": "Architect Frank Gehry chose extremely thin\ntitanium for the outer skin,\nalongside glass and limestone.",
+      "image": "photo-2.jpg",
+      "photo_credit": "사진 Photo: giomodica, Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "type": "text",
+      "title": "항공우주 소프트웨어로 짓다",
+      "title_en": "Built with aerospace software",
+      "body": "설계가 수학적으로 복잡해\n항공우주 산업용으로 만든 CATIA로\n형태를 옮기고 시공을 도왔습니다.",
+      "body_en": "The geometry was so complex that Gehry\nturned to CATIA, software first conceived\nfor the aerospace industry.",
+      "image": "photo-3.jpg",
+      "photo_credit": "사진 Photo: Santi Garcia, Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "type": "text",
+      "title": "부두였던 자리",
+      "title_en": "On a former wharf",
+      "body": "네르비온 강이 휘어지는 곳,\n항만과 공장으로 쓰이던 땅에\n1993년부터 1997년까지 지었습니다.",
+      "body_en": "Built from 1993 to 1997 on a curve\nof the Nervión, on land once used\nfor port and industry.",
+      "image": "photo-4.jpg",
+      "photo_credit": "사진 Photo: candi... from Sabadell, España, Wikimedia Commons / CC BY 2.0"
+    },
+    {
+      "type": "info",
+      "title": "관람 정보",
+      "title_en": "Plan your visit",
+      "items": [
+        {
+          "label": "장소",
+          "label_en": "Address",
+          "value": "스페인 빌바오, 네르비온 강변",
+          "value_en": "Avenida Abandoibarra 2, 48009 Bilbao"
+        },
+        {
+          "label": "시간",
+          "label_en": "Hours",
+          "value": "화~일 10:00~19:00",
+          "value_en": "Tue–Sun 10:00–19:00"
+        },
+        {
+          "label": "휴관",
+          "label_en": "Closed",
+          "value": "월요일(일부 개관), 12/25, 1/1",
+          "value_en": "Most Mondays, 25 Dec and 1 Jan"
+        },
+        {
+          "label": "요금",
+          "label_en": "Admission",
+          "value": "성인 €15, 18세 미만 무료",
+          "value_en": "Adults €15, under 18 free"
+        }
+      ],
+      "image": "photo-5.jpg",
+      "photo_credit": "사진 Photo: José M Blanco, Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "type": "closing",
+      "title": "빌바오에 간다면\n저장해 두세요",
+      "title_en": "Save this\nfor your trip to Bilbao",
+      "body": "요금에 오디오 가이드가 포함됩니다.\n댄 플래빈 전시는 2027년 4월 4일,\n제이디 차 전시는 4월 11일까지입니다.",
+      "body_en": "Tickets include an audio guide.\nDan Flavin runs until 4 April 2027,\nZadie Xa until 11 April.",
+      "sources": [
+        "빌바오 구겐하임 미술관 Guggenheim Museum Bilbao"
+      ],
+      "image": "photo-1.jpg",
+      "mono": true,
+      "photo_credit": "사진 Photo: Mikel Arrazola, Wikimedia Commons / CC BY 3.0"
+    }
+  ],
+  "caption": "티타늄으로 지은 강변의 미술관, 빌바오 구겐하임\n\n스페인 빌바오의 네르비온 강변, 항만과 공장으로 쓰이던 땅에 1993년부터 1997년까지 지은 미술관입니다. 건축가 프랭크 게리는 외벽에 약 3만 3천 장의 얇은 티타늄 판을 썼고, 복잡한 형태를 구현하려고 항공우주 산업용 소프트웨어 CATIA를 활용했습니다. 전체 면적 24,000㎡ 가운데 9,000㎡가 전시 공간입니다.\n장소: 스페인 빌바오 Avenida Abandoibarra 2 | 화~일 10:00~19:00 | 월요일(일부 개관)과 12월 25일, 1월 1일 휴관 | 성인 €15, 18세 미만 무료 | guggenheim-bilbao.eus\n\nBuilt between 1993 and 1997 on a former wharf by the Nervión, Frank Gehry’s museum is clad in some 33,000 extremely thin titanium sheets. CATIA, software conceived for the aerospace industry, helped turn its complex geometry into a building.\nAvenida Abandoibarra 2, 48009 Bilbao | Tue–Sun 10:00–19:00 | Closed most Mondays, 25 Dec and 1 Jan | Adults €15, under 18 free | guggenheim-bilbao.eus",
+  "hashtags": [
+    "#빌바오구겐하임",
+    "#프랭크게리",
+    "#빌바오",
+    "#스페인여행",
+    "#건축",
+    "#GuggenheimBilbao",
+    "#FrankGehry",
+    "#Bilbao",
+    "#Architecture"
+  ],
+  "sources": [
+    {
+      "title": "Guggenheim Museum Bilbao - Plan your visit",
+      "url": "https://www.guggenheim-bilbao.eus/en/plan-your-visit"
+    },
+    {
+      "title": "Guggenheim Museum Bilbao - The construction",
+      "url": "https://www.guggenheim-bilbao.eus/en/the-building/the-construction"
+    },
+    {
+      "title": "Guggenheim Museum Bilbao - The building",
+      "url": "https://www.guggenheim-bilbao.eus/en/the-building"
+    },
+    {
+      "title": "Guggenheim Museum Bilbao - Exhibitions",
+      "url": "https://www.guggenheim-bilbao.eus/en/exhibitions"
+    }
+  ],
+  "check_points": [
+    "요금이 출처마다 다릅니다. 리서치 파일은 성인 €12(통합권 €16), 공식 누리집은 2026-12-29에 성인 €15(통합권 €20)입니다. 카드에는 공식 누리집 금액을 적었으니 게시 직전에 다시 확인해 주세요.",
+    "스티브 맥퀸 전시 종료일도 다릅니다. 리서치 파일은 2027-02-21, 공식 누리집은 2027-02-14라 카드에 넣지 않았습니다.",
+    "이 건물은 미술관이 이미지 사용을 엄격히 관리할 수 있습니다. 사진 라이선스(CC BY)와 별개로 수익 계정에서 써도 되는지 미술관(media@guggenheim-bilbao.eus)에 확인하면 가장 안전합니다.",
+    "리서치 파일의 네 번째 사진과 두 번째 사진은 거의 같은 각도입니다. 한 장만 쓰고, 조건을 확인한 다른 CC BY 사진 두 장을 더했습니다.",
+    "확인 못 함(리서치 파일): 2027년 전시실 임시 폐쇄 여부."
+  ],
+  "category_key": "space"
+}

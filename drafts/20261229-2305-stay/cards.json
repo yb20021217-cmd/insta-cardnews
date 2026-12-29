@@ -1,0 +1,122 @@
+{
+  "category": "머무는 공간",
+  "name": "그랜드호텔 기스바흐 (Grandhotel Giessbach)",
+  "slides": [
+    {
+      "type": "cover",
+      "tag": "머무는 공간",
+      "tag_en": "Stay in Brienz, Switzerland",
+      "title": "철거를 이겨 낸\n폭포 옆 호텔",
+      "title_en": "Grandhotel Giessbach",
+      "image": "photo-1.jpg",
+      "photo_credit": "사진 Photo: qwesy qwesy, Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "type": "text",
+      "title": "1875년의 그랜드 호텔",
+      "title_en": "A grand hotel from 1875",
+      "body": "건축가 오라스 에두아르 다비네가 설계해\n스위스 브리엔츠 호수 위에 지었습니다.\n왕족과 예술가들이 여름을 보냈습니다.",
+      "body_en": "Designed by Horace Edouard Davinet above\nLake Brienz, it drew royals and artists\nfor their summers.",
+      "image": "photo-2.jpg",
+      "photo_credit": "사진 Photo: qwesy qwesy, Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "type": "text",
+      "title": "호수에서 호텔까지, 케이블카",
+      "title_en": "From the lake by funicular",
+      "body": "1879년 7월 21일에 운행을 시작했습니다.\n4월부터 10월까지 선착장에서\n호텔까지 손님을 태웁니다.",
+      "body_en": "Running since 21 July 1879, it carries\nguests from the landing stage\nto the hotel, April to October.",
+      "image": "photo-3.jpg",
+      "photo_credit": "사진 Photo: Andre Schild, Wikimedia Commons / CC BY 2.5"
+    },
+    {
+      "type": "text",
+      "title": "시민이 지킨 건물",
+      "title_en": "Saved by the public",
+      "body": "1979년에 문을 닫고 철거될 뻔했습니다.\n환경운동가 프란츠 베버가 모금 운동을 이끌어\n건물을 사들이고 되살렸습니다.",
+      "body_en": "Closed in 1979 and facing demolition,\nit was bought and restored through a campaign\nled by environmentalist Franz Weber.",
+      "image": "photo-4.jpg",
+      "photo_credit": "사진 Photo: qwesy qwesy, Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "type": "info",
+      "title": "머물기 전에",
+      "title_en": "Before you stay",
+      "items": [
+        {
+          "label": "장소",
+          "label_en": "Address",
+          "value": "스위스 브리엔츠, 기스바흐",
+          "value_en": "Giessbach, 3855 Brienz, Switzerland"
+        },
+        {
+          "label": "겨울 영업",
+          "label_en": "Winter",
+          "value": "2027년 3월 20일까지 수~일",
+          "value_en": "Wed–Sun until 20 March 2027"
+        },
+        {
+          "label": "겨울 상품",
+          "label_en": "Offer",
+          "value": "3박 2인 CHF 530부터, 조식 포함",
+          "value_en": "3 nights for two from CHF 530, with breakfast"
+        },
+        {
+          "label": "케이블카",
+          "label_en": "Funicular",
+          "value": "4~10월에만 운행",
+          "value_en": "April to October only"
+        }
+      ],
+      "image": "photo-5.jpg",
+      "photo_credit": "사진 Photo: qwesy qwesy, Wikimedia Commons / CC BY 3.0"
+    },
+    {
+      "type": "closing",
+      "title": "스위스 여행 목록에\n저장해 두세요",
+      "title_en": "Save this\nfor your Swiss itinerary",
+      "body": "객실에는 에어컨이 없습니다.\n차로 방문만 할 때는\n온라인 입장권을 미리 사야 합니다.",
+      "body_en": "Rooms have no air conditioning.\nDay visitors arriving by car\nmust buy a ticket online first.",
+      "sources": [
+        "그랜드호텔 기스바흐 Grandhotel Giessbach"
+      ],
+      "image": "photo-1.jpg",
+      "mono": true,
+      "photo_credit": "사진 Photo: qwesy qwesy, Wikimedia Commons / CC BY 3.0"
+    }
+  ],
+  "caption": "철거를 이겨 낸 폭포 옆 호텔, 그랜드호텔 기스바흐\n\n스위스 브리엔츠 호수 위, 기스바흐 폭포 옆에 1875년 문을 연 호텔입니다. 건축가 오라스 에두아르 다비네가 설계했습니다. 1979년 문을 닫고 철거될 뻔했지만, 환경운동가 프란츠 베버가 이끈 모금 운동으로 되살아나 1984년 다시 손님을 맞았습니다. 1879년에 개통한 케이블카는 4월부터 10월까지 선착장과 호텔을 잇습니다.\n장소: 스위스 브리엔츠 | 겨울 영업 2027년 3월 20일까지 수~일 | 겨울 3박 상품 2인 CHF 530부터, 조식 포함 | giessbach.ch\n\nOpened in 1875 above Lake Brienz and beside the Giessbach Falls, this hotel by Horace Edouard Davinet closed in 1979 and faced demolition. A campaign led by environmentalist Franz Weber saved it, and it welcomed guests again in 1984.\nGiessbach, 3855 Brienz, Switzerland | Winter: Wed–Sun until 20 March 2027 | Three winter nights for two from CHF 530, breakfast included | giessbach.ch",
+  "hashtags": [
+    "#그랜드호텔기스바흐",
+    "#스위스여행",
+    "#브리엔츠",
+    "#스위스호텔",
+    "#건축여행",
+    "#Giessbach",
+    "#LakeBrienz",
+    "#HistoricHotel",
+    "#SwissTravel"
+  ],
+  "sources": [
+    {
+      "title": "Grandhotel Giessbach - Home",
+      "url": "https://giessbach.ch/en"
+    },
+    {
+      "title": "Grandhotel Giessbach - History",
+      "url": "https://giessbach.ch/en/geschichte"
+    },
+    {
+      "title": "Grandhotel Giessbach - Hotel & Rooms",
+      "url": "https://www.giessbach.ch/en/hotel-zimmer"
+    }
+  ],
+  "check_points": [
+    "리서치 파일은 A등급 사진이 1장(부족)이라고 했지만, 크기와 조건을 채우는 CC BY 사진을 더 찾아 그것만 썼습니다. 공식 사진은 쓰지 않았습니다.",
+    "리서치 파일이 표지로 추천한 사진은 호텔 외관이 아니라 수영장 사진이라, 외관이 보이는 다른 사진을 표지로 썼습니다.",
+    "객실 수가 출처마다 다릅니다(70실 / 74실). 카드에 적지 않았습니다.",
+    "더블룸 1박 CHF 260부터라는 금액은 스위스관광청 안내이며 이번에 직접 확인하지 못해 적지 않았습니다.",
+    "확인 못 함(리서치 파일): 날짜별 실시간 요금, 겨울철 케이블카가 쉴 때의 대중교통 이용 방법."
+  ],
+  "category_key": "stay"
+}

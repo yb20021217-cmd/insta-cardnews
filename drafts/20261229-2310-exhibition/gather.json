@@ -1,0 +1,25 @@
+{
+  "pick": {
+    "name": "파리(巴里)의 이방인 (Strangers in Paris)",
+    "venue": {
+      "ko": [
+        "국립현대미술관 덕수궁관",
+        "국립현대미술관 덕수궁"
+      ],
+      "en": [
+        "MMCA Deoksugung"
+      ]
+    }
+  },
+  "gathered_by": "리서치 파일(contemporary_art_cardnews_research_20261229_v2.md)과 공식 누리집 직접 확인",
+  "sources": [
+    {
+      "title": "국립현대미술관 - 파리(巴里)의 이방인",
+      "url": "https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=2&exhId=202601120002030"
+    },
+    {
+      "title": "국립현대미술관 - 덕수궁 관람 안내",
+      "url": "https://www.mmca.go.kr/visitingInfo/deoksugungInfo.do"
+    }
+  ]
+}
