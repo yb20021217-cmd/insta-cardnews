@@ -1,0 +1,72 @@
+{
+  "used": [
+    {
+      "file": "photo-1.jpg",
+      "license": "CC BY 4.0",
+      "credit": "Nightflyer, Wikimedia Commons",
+      "shows": "엘베강에서 본 엘프필하모니",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Hamburg,Wikipedia_Ahoi,_Barkassenfahrt_NIK_6736.jpg",
+      "checked": "2027-01-02"
+    },
+    {
+      "file": "photo-2.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Fred Romero from Paris, France, Wikimedia Commons",
+      "shows": "벽돌 창고와 유리 건물이 만나는 모서리",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Elbphilharmonie_(5).jpg",
+      "checked": "2027-01-02"
+    },
+    {
+      "file": "photo-3.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Fred Romero from Paris, France, Wikimedia Commons",
+      "shows": "휘어진 유리 외벽",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Hamburg_-_Elbphilharmonie_(3).jpg",
+      "checked": "2027-01-02"
+    },
+    {
+      "file": "photo-4.jpg",
+      "license": "CC BY 2.0",
+      "credit": "Daniel from Glasgow, United Kingdom, Wikimedia Commons",
+      "shows": "다리 쪽에서 본 엘프필하모니",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Elbphilharmonie,_Hamburg_(31563886968).jpg",
+      "checked": "2027-01-02"
+    },
+    {
+      "file": "photo-5.jpg",
+      "license": "CC BY 4.0",
+      "credit": "Dguendel, Wikimedia Commons",
+      "shows": "암 카이저카이 거리에서 본 엘프필하모니",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Hamburg,_die_Stra%C3%9Fe_Am_Kaiserkai_und_die_Elbphilharmonie.jpg",
+      "checked": "2027-01-02"
+    },
+    {
+      "file": "photo-6.jpg",
+      "license": "CC BY 4.0",
+      "credit": "Dguendel, Wikimedia Commons",
+      "shows": "잔트토어 항구에서 본 엘프필하모니",
+      "subject": "building",
+      "scale": 1,
+      "page_url": "https://commons.wikimedia.org/wiki/File:Hamburg,_Sandtorhafen_und_Elbphilharmonie.jpg",
+      "checked": "2027-01-02"
+    }
+  ],
+  "needs_permission": [
+    {
+      "shows": "대공연장, 플라자, 튜브 등 실내와 보도용 건축 사진",
+      "page_url": "https://www.elbphilharmonie.de/en/press",
+      "why": "실내 촬영은 개인 용도만 허용. 상업적 이용은 홍보실 허락 필요 (presse@elbphilharmonie.de)"
+    }
+  ],
+  "notes": []
+}

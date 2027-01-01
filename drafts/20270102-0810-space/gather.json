@@ -1,0 +1,36 @@
+{
+  "pick": {
+    "name": "엘프필하모니 함부르크 (Elbphilharmonie Hamburg)",
+    "venue": {
+      "ko": [
+        "엘프필하모니 함부르크"
+      ],
+      "en": [
+        "Elbphilharmonie Hamburg"
+      ]
+    }
+  },
+  "gathered_by": "리서치 파일(contemporary_art_cardnews_research_20261231.md)과 공식 누리집 직접 확인",
+  "sources": [
+    {
+      "title": "Elbphilharmonie - The Elbphilharmonie building",
+      "url": "https://www.elbphilharmonie.de/en/elbphilharmonie-building"
+    },
+    {
+      "title": "Elbphilharmonie - Plaza",
+      "url": "https://www.elbphilharmonie.de/en/plaza"
+    },
+    {
+      "title": "Elbphilharmonie - The Halls",
+      "url": "https://www.elbphilharmonie.de/en/the-halls"
+    },
+    {
+      "title": "Elbphilharmonie - Anniversary: 10 Years",
+      "url": "https://www.elbphilharmonie.de/en/10-years"
+    },
+    {
+      "title": "Elbphilharmonie - Plan your visit",
+      "url": "https://www.elbphilharmonie.de/en/plan-your-visit"
+    }
+  ]
+}
